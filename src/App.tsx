@@ -9,6 +9,7 @@ import Register from "./pages/Register";
 import Profile from "./pages/Profile";
 import AdminDashboard from "./pages/AdminDashboard";
 import Checkout from "./pages/Checkout";
+import ResetPassword from "./pages/ResetPassword";
 
 import Header from "./components/Header";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -26,8 +27,10 @@ function App() {
 
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/books/external/:id" element={<BookDetails />}
-/>
+        <Route path="/reset-password" element={<ResetPassword />} />
+
+        <Route path="/books/external/:id" element={<BookDetails />} />
+
         <Route
           path="/profile"
           element={

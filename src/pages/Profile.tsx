@@ -108,7 +108,7 @@ setOrders(
     loadProfile();
   }, [navigate]);
 
-  // Profil məlumatlarını yenilə
+   // Profil məlumatlarını yenilə
   async function handleSave() {
     if (!name.trim() || !email.trim()) {
       alert("Bütün xanaları doldurun!");
@@ -187,8 +187,8 @@ setOrders(
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F5EFE6]">
-        <p className="text-[#4B3028] text-lg">
+      <div className="flex min-h-screen items-center justify-center bg-[#F5EFE6] px-4">
+        <p className="text-lg text-[#4B3028] sm:text-xl">
           Məlumatlar yüklənir...
         </p>
       </div>
@@ -198,35 +198,35 @@ setOrders(
   if (!userId) return null;
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] px-4 py-10">
-      <div className="mx-auto max-w-3xl space-y-8">
+    <div className="min-h-screen bg-[#F5EFE6] px-4 py-6 sm:px-6 sm:py-10">
+      <div className="mx-auto max-w-3xl space-y-6 sm:space-y-8">
 
         {/* Profil məlumatları */}
-        <div className="rounded-2xl bg-white p-8 shadow-lg">
+        <div className="rounded-2xl bg-white p-5 shadow-lg sm:p-8">
 
-          <div className="text-center mb-8">
-            <div className="w-24 h-24 rounded-full bg-[#E8D8C5] flex items-center justify-center mx-auto mb-4 text-4xl">
+          <div className="mb-6 text-center sm:mb-8">
+            <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-[#E8D8C5] text-3xl sm:h-24 sm:w-24 sm:text-4xl">
               👤
             </div>
 
-            <h1 className="text-3xl font-bold text-[#4B3028]">
+            <h1 className="text-2xl font-bold text-[#4B3028] sm:text-3xl">
               Profilim
             </h1>
 
-            <p className="text-gray-500 mt-2">
+            <p className="mt-2 text-sm text-gray-500 sm:text-base">
               Şəxsi məlumatlarınız
             </p>
           </div>
 
           {error && (
-            <p className="text-red-600 text-center mb-4">
+            <p className="mb-4 text-center text-sm text-red-600 sm:text-base">
               {error}
             </p>
           )}
 
-          <div className="space-y-5">
+          <div className="space-y-4 sm:space-y-5">
             <div>
-              <label className="block text-[#4B3028] mb-2">
+              <label className="mb-2 block text-sm text-[#4B3028] sm:text-base">
                 Ad və soyad
               </label>
 
@@ -235,12 +235,12 @@ setOrders(
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 disabled={!isEditing || saving}
-                className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:border-[#98765B] disabled:bg-gray-100"
+                className="w-full min-w-0 rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-[#98765B] disabled:bg-gray-100 sm:text-base"
               />
             </div>
 
             <div>
-              <label className="block text-[#4B3028] mb-2">
+              <label className="mb-2 block text-sm text-[#4B3028] sm:text-base">
                 Email
               </label>
 
@@ -249,7 +249,7 @@ setOrders(
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={!isEditing || saving}
-                className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:border-[#98765B] disabled:bg-gray-100"
+                className="w-full min-w-0 rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-[#98765B] disabled:bg-gray-100 sm:text-base"
               />
             </div>
           </div>
@@ -263,7 +263,7 @@ setOrders(
               }
             }}
             disabled={saving}
-            className="w-full bg-[#4B3028] text-white py-3 rounded-lg mt-7 hover:bg-[#654536] transition disabled:opacity-60"
+            className="mt-6 w-full rounded-lg bg-[#4B3028] px-3 py-3 text-sm text-white transition hover:bg-[#654536] disabled:opacity-60 sm:mt-7 sm:text-base"
           >
             {saving
               ? "Yadda saxlanılır..."
@@ -278,7 +278,7 @@ setOrders(
                 setIsEditing(false);
                 window.location.reload();
               }}
-              className="w-full bg-gray-100 text-gray-700 py-3 rounded-lg mt-3"
+              className="mt-3 w-full rounded-lg bg-gray-100 px-3 py-3 text-sm text-gray-700 sm:text-base"
             >
               Ləğv et
             </button>
@@ -286,64 +286,65 @@ setOrders(
 
           <button
             onClick={handleLogout}
-            className="w-full bg-red-100 text-red-700 py-3 rounded-lg mt-3"
+            className="mt-3 w-full rounded-lg bg-red-100 px-3 py-3 text-sm text-red-700 sm:text-base"
           >
             Hesabdan çıxış
           </button>
         </div>
 
-        {/* Sifariş tarixçəsi */}
-        <div className="rounded-2xl bg-white p-8 shadow-lg">
 
-          <h2 className="text-2xl font-bold text-[#4B3028] mb-6">
+                {/* Sifariş tarixçəsi */}
+        <div className="rounded-2xl bg-white p-5 shadow-lg sm:p-8">
+
+          <h2 className="mb-5 text-xl font-bold text-[#4B3028] sm:mb-6 sm:text-2xl">
             Sifariş tarixçəm
           </h2>
 
           {orders.length === 0 ? (
-            <p className="text-center text-gray-500 py-8">
+            <p className="py-6 text-center text-sm text-gray-500 sm:py-8 sm:text-base">
               Hələlik sifarişiniz yoxdur.
             </p>
           ) : (
-            <div className="space-y-5">
+            <div className="space-y-4 sm:space-y-5">
               {orders.map((order) => (
                 <div
                   key={order.id}
-                  className="border border-gray-200 rounded-xl p-5"
+                  className="rounded-xl border border-gray-200 p-4 sm:p-5"
                 >
-                  <div className="flex flex-wrap justify-between gap-3 border-b pb-3">
-                    <div>
+                  <div className="flex flex-col justify-between gap-3 border-b pb-3 sm:flex-row sm:flex-wrap sm:items-center">
+                    <div className="min-w-0">
                       <h3 className="font-bold text-[#4B3028]">
                         Sifariş #{order.id}
                       </h3>
 
-                      <p className="text-sm text-gray-500 mt-1">
+                      <p className="mt-1 text-sm text-gray-500">
                         {new Date(order.created_at).toLocaleDateString("az-AZ")}
                       </p>
                     </div>
 
-                    <span className="bg-[#F1E4D4] text-[#4B3028] px-3 py-2 rounded-lg text-sm font-semibold">
+                    <span className="w-fit rounded-lg bg-[#F1E4D4] px-3 py-2 text-sm font-semibold text-[#4B3028]">
                       {order.status}
                     </span>
                   </div>
 
-                  <div className="py-4 space-y-2">
+                  <div className="space-y-3 py-4">
                     {order.order_items?.map((book) => (
                       <div
                         key={book.id}
-                        className="flex justify-between gap-3 text-gray-600"
+                        className="flex flex-col justify-between gap-1 text-sm text-gray-600 sm:flex-row sm:gap-3 sm:text-base"
                       >
                         <span>
                           {book.book_title} × {book.quantity}
                         </span>
 
-                        <span>
+                        <span className="font-medium sm:text-right">
                           {book.unit_price * book.quantity} AZN
                         </span>
                       </div>
                     ))}
                   </div>
 
-                  <div className="border-t pt-3 flex justify-between">
+                  <div className="flex flex-col justify-between gap-2 border-t pt-3 sm:flex-row sm:items-center">
                     <span className="font-bold text-[#4B3028]">
                       Ümumi məbləğ
                     </span>
@@ -353,7 +354,7 @@ setOrders(
                     </span>
                   </div>
 
-                  <div className="mt-3 text-sm text-gray-500 space-y-1">
+                  <div className="mt-3 space-y-1 text-sm text-gray-500">
                     <p>Telefon: {order.phone}</p>
                     <p>Ünvan: {order.address}</p>
                   </div>
@@ -365,7 +366,7 @@ setOrders(
 
         <Link
           to="/"
-          className="block text-center text-[#98765B] font-semibold hover:underline"
+          className="block text-center text-sm font-semibold text-[#98765B] hover:underline sm:text-base"
         >
           Ana səhifəyə qayıt
         </Link>

@@ -144,7 +144,7 @@ useEffect(() => {
       image: formData.image.trim(),
       description: formData.description.trim(),
     };
- 
+
      const { data: { session }, error: sessionError } =
   await supabase.auth.getSession();
 
@@ -230,15 +230,15 @@ console.log("Sessiya xətası:", sessionError);
   };
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] flex flex-col md:flex-row">
+    <div className="flex min-h-screen flex-col bg-[#F5EFE6] md:flex-row">
 
       {/* Sidebar */}
-      <aside className="w-full md:w-64 bg-[#4B3028] text-white p-6">
-        <h1 className="text-2xl font-bold mb-10">
+      <aside className="w-full shrink-0 bg-[#4B3028] p-4 text-white sm:p-6 md:w-64">
+        <h1 className="mb-5 text-xl font-bold sm:mb-8 sm:text-2xl md:mb-10">
           BookStore Admin
         </h1>
 
-        <nav className="space-y-3">
+        <nav className="flex gap-2 overflow-x-auto pb-2 md:flex-col md:gap-0 md:space-y-3 md:overflow-visible md:pb-0">
           {["Dashboard", "Kitablar", "Sifarişlər", "İstifadəçilər"].map(
             (item) => (
               <button
@@ -247,7 +247,7 @@ console.log("Sessiya xətası:", sessionError);
                   setActivePage(item);
                   resetForm();
                 }}
-                className={`w-full text-left p-3 rounded-lg transition ${
+                className={`min-w-max rounded-lg p-3 text-left text-sm transition sm:text-base md:w-full ${
                   activePage === item
                     ? "bg-[#98765B]"
                     : "hover:bg-[#654536]"
@@ -261,18 +261,19 @@ console.log("Sessiya xətası:", sessionError);
 
         <Link
           to="/"
-          className="block mt-10 p-3 rounded-lg hover:bg-[#654536]"
+          className="mt-4 block rounded-lg p-3 text-sm hover:bg-[#654536] sm:mt-6 sm:text-base md:mt-10"
         >
           Ana səhifəyə qayıt
         </Link>
       </aside>
 
-      {/* Main Content */}
-      <main className="flex-1 p-6 md:p-10">
 
-        <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
+            {/* Main Content */}
+      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-10">
+
+        <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:mb-8 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-3xl font-bold text-[#4B3028]">
+            <h2 className="text-2xl font-bold text-[#4B3028] sm:text-3xl">
               {isFormOpen
                 ? editingId
                   ? "Kitabı redaktə et"
@@ -280,19 +281,19 @@ console.log("Sessiya xətası:", sessionError);
                 : activePage}
             </h2>
 
-            <p className="text-gray-500 mt-2">
+            <p className="mt-2 text-sm text-gray-500 sm:text-base">
               BookStore idarəetmə paneli
             </p>
           </div>
 
-          <div className="bg-white rounded-full px-5 py-3 text-[#4B3028] font-semibold">
+          <div className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#4B3028] sm:text-base">
             Admin
           </div>
         </div>
 
         {/* Error */}
         {error && (
-          <div className="bg-red-100 text-red-700 p-4 rounded-lg mb-6">
+          <div className="mb-6 rounded-lg bg-red-100 p-4 text-sm text-red-700 sm:text-base">
             {error}
           </div>
         )}
@@ -300,68 +301,69 @@ console.log("Sessiya xətası:", sessionError);
         {/* Dashboard */}
         {activePage === "Dashboard" && (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-              <div className="bg-white p-6 rounded-2xl shadow-sm">
-                <p className="text-gray-500">Ümumi kitablar</p>
-                <h3 className="text-3xl font-bold text-[#4B3028] mt-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
+              <div className="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
+                <p className="text-sm text-gray-500 sm:text-base">Ümumi kitablar</p>
+                <h3 className="mt-3 text-2xl font-bold text-[#4B3028] sm:text-3xl">
                   {isLoading ? "..." : books.length}
                 </h3>
               </div>
 
-              <div className="bg-white p-6 rounded-2xl shadow-sm">
-                <p className="text-gray-500">Sifarişlər</p>
-                <h3 className="text-3xl font-bold text-[#4B3028] mt-3">
+              <div className="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
+                <p className="text-sm text-gray-500 sm:text-base">Sifarişlər</p>
+                <h3 className="mt-3 text-2xl font-bold text-[#4B3028] sm:text-3xl">
                   {orders.length}
                 </h3>
               </div>
 
-              <div className="bg-white p-6 rounded-2xl shadow-sm">
-                <p className="text-gray-500">İstifadəçilər</p>
-                <h3 className="text-3xl font-bold text-[#4B3028] mt-3">
+              <div className="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
+                <p className="text-sm text-gray-500 sm:text-base">İstifadəçilər</p>
+                <h3 className="mt-3 text-2xl font-bold text-[#4B3028] sm:text-3xl">
                   {users.length}
                 </h3>
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 mt-8 shadow-sm">
-              <h3 className="text-xl font-bold text-[#4B3028] mb-4">
+            <div className="mt-6 rounded-2xl bg-white p-4 shadow-sm sm:mt-8 sm:p-6">
+              <h3 className="mb-4 text-lg font-bold text-[#4B3028] sm:text-xl">
                 Xoş gəlmisiniz!
               </h3>
 
-              <p className="text-gray-600">
+              <p className="text-sm text-gray-600 sm:text-base">
                 Buradan BookStore saytının kitablarını idarə edə bilərsiniz.
               </p>
             </div>
           </>
         )}
 
-        {/* Books */}
+
+                {/* Books */}
         {activePage === "Kitablar" && (
-          <div className="bg-white rounded-2xl p-6 shadow-sm">
+          <div className="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
 
             {isLoading ? (
-              <p className="text-center py-10 text-gray-500">
+              <p className="py-10 text-center text-gray-500">
                 Kitablar yüklənir...
               </p>
             ) : !isFormOpen ? (
               <>
-                <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
-                  <h3 className="text-xl font-bold text-[#4B3028]">
+                <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+                  <h3 className="text-lg font-bold text-[#4B3028] sm:text-xl">
                     Kitabların idarə edilməsi
                   </h3>
 
                   <button
                     onClick={() => setIsFormOpen(true)}
-                    className="bg-[#4B3028] text-white px-5 py-3 rounded-lg hover:bg-[#654536]"
+                    className="w-full rounded-lg bg-[#4B3028] px-5 py-3 text-sm text-white hover:bg-[#654536] sm:w-auto sm:text-base"
                   >
                     + Kitab əlavə et
                   </button>
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left">
+                  <table className="w-full min-w-max text-left">
                     <thead>
-                      <tr className="border-b text-gray-500">
+                      <tr className="border-b text-sm text-gray-500">
                         <th className="p-3">Kitab</th>
                         <th className="p-3">Müəllif</th>
                         <th className="p-3">Qiymət</th>
@@ -377,7 +379,7 @@ console.log("Sessiya xətası:", sessionError);
                               <img
                                 src={book.image}
                                 alt={book.title}
-                                className="w-12 h-16 rounded object-cover"
+                                className="h-16 w-12 shrink-0 rounded bg-[#F5EFE6] object-contain p-1"
                               />
 
                               <span className="font-semibold text-[#4B3028]">
@@ -398,14 +400,14 @@ console.log("Sessiya xətası:", sessionError);
                             <div className="flex gap-2">
                               <button
                                 onClick={() => handleEdit(book)}
-                                className="bg-[#E8D8C5] text-[#4B3028] px-3 py-2 rounded-lg"
+                                className="rounded-lg bg-[#E8D8C5] px-3 py-2 text-sm text-[#4B3028]"
                               >
                                 Redaktə
                               </button>
 
                               <button
                                 onClick={() => handleDelete(book.id)}
-                                className="bg-red-100 text-red-700 px-3 py-2 rounded-lg"
+                                className="rounded-lg bg-red-100 px-3 py-2 text-sm text-red-700"
                               >
                                 Sil
                               </button>
@@ -417,7 +419,7 @@ console.log("Sessiya xətası:", sessionError);
                   </table>
 
                   {books.length === 0 && (
-                    <p className="text-center py-8 text-gray-500">
+                    <p className="py-8 text-center text-gray-500">
                       Hələlik kitab yoxdur.
                     </p>
                   )}
@@ -426,12 +428,12 @@ console.log("Sessiya xətası:", sessionError);
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
 
-                <h3 className="text-xl font-bold text-[#4B3028]">
+                <h3 className="text-lg font-bold text-[#4B3028] sm:text-xl">
                   {editingId ? "Kitabı redaktə et" : "Yeni kitab məlumatları"}
                 </h3>
 
                 <div>
-                  <label className="block mb-2 text-[#4B3028]">
+                  <label className="mb-2 block text-sm text-[#4B3028] sm:text-base">
                     Kitabın adı
                   </label>
 
@@ -443,12 +445,12 @@ console.log("Sessiya xətası:", sessionError);
                       setFormData({ ...formData, title: e.target.value })
                     }
                     placeholder="Kitabın adını daxil edin"
-                    className="w-full border rounded-lg p-3 outline-none focus:border-[#98765B]"
+                    className="w-full min-w-0 rounded-lg border p-3 text-sm outline-none focus:border-[#98765B] sm:text-base"
                   />
                 </div>
 
                 <div>
-                  <label className="block mb-2 text-[#4B3028]">
+                  <label className="mb-2 block text-sm text-[#4B3028] sm:text-base">
                     Müəllif
                   </label>
 
@@ -460,12 +462,12 @@ console.log("Sessiya xətası:", sessionError);
                       setFormData({ ...formData, author: e.target.value })
                     }
                     placeholder="Müəllifin adını daxil edin"
-                    className="w-full border rounded-lg p-3 outline-none focus:border-[#98765B]"
+                    className="w-full min-w-0 rounded-lg border p-3 text-sm outline-none focus:border-[#98765B] sm:text-base"
                   />
                 </div>
 
                 <div>
-                  <label className="block mb-2 text-[#4B3028]">
+                  <label className="mb-2 block text-sm text-[#4B3028] sm:text-base">
                     Kateqoriya
                   </label>
 
@@ -474,7 +476,7 @@ console.log("Sessiya xətası:", sessionError);
                     onChange={(e) =>
                       setFormData({ ...formData, category: e.target.value })
                     }
-                    className="w-full border rounded-lg p-3 outline-none focus:border-[#98765B]"
+                    className="w-full min-w-0 rounded-lg border p-3 text-sm outline-none focus:border-[#98765B] sm:text-base"
                   >
                     <option>Roman</option>
                     <option>Detektiv</option>
@@ -484,7 +486,7 @@ console.log("Sessiya xətası:", sessionError);
                 </div>
 
                 <div>
-                  <label className="block mb-2 text-[#4B3028]">
+                  <label className="mb-2 block text-sm text-[#4B3028] sm:text-base">
                     Qiymət (AZN)
                   </label>
 
@@ -498,12 +500,12 @@ console.log("Sessiya xətası:", sessionError);
                       setFormData({ ...formData, price: e.target.value })
                     }
                     placeholder="Məsələn: 25"
-                    className="w-full border rounded-lg p-3 outline-none focus:border-[#98765B]"
+                    className="w-full min-w-0 rounded-lg border p-3 text-sm outline-none focus:border-[#98765B] sm:text-base"
                   />
                 </div>
 
                 <div>
-                  <label className="block mb-2 text-[#4B3028]">
+                  <label className="mb-2 block text-sm text-[#4B3028] sm:text-base">
                     Kitab şəkli (URL)
                   </label>
 
@@ -515,12 +517,12 @@ console.log("Sessiya xətası:", sessionError);
                       setFormData({ ...formData, image: e.target.value })
                     }
                     placeholder="Şəkil linkini daxil edin"
-                    className="w-full border rounded-lg p-3 outline-none focus:border-[#98765B]"
+                    className="w-full min-w-0 rounded-lg border p-3 text-sm outline-none focus:border-[#98765B] sm:text-base"
                   />
                 </div>
 
                 <div>
-                  <label className="block mb-2 text-[#4B3028]">
+                  <label className="mb-2 block text-sm text-[#4B3028] sm:text-base">
                     Kitab haqqında məlumat
                   </label>
 
@@ -532,15 +534,15 @@ console.log("Sessiya xətası:", sessionError);
                     }
                     placeholder="Kitab haqqında qısa məlumat"
                     rows={4}
-                    className="w-full border rounded-lg p-3 outline-none focus:border-[#98765B]"
+                    className="w-full min-w-0 rounded-lg border p-3 text-sm outline-none focus:border-[#98765B] sm:text-base"
                   />
                 </div>
 
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <button
                     type="submit"
                     disabled={isSaving}
-                    className="bg-[#4B3028] text-white px-6 py-3 rounded-lg hover:bg-[#654536] disabled:opacity-50"
+                    className="w-full rounded-lg bg-[#4B3028] px-6 py-3 text-sm text-white hover:bg-[#654536] disabled:opacity-50 sm:w-auto sm:text-base"
                   >
                     {isSaving
                       ? "Yadda saxlanılır..."
@@ -553,7 +555,7 @@ console.log("Sessiya xətası:", sessionError);
                     type="button"
                     onClick={resetForm}
                     disabled={isSaving}
-                    className="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg"
+                    className="w-full rounded-lg bg-gray-200 px-6 py-3 text-sm text-gray-700 sm:w-auto sm:text-base"
                   >
                     Ləğv et
                   </button>
@@ -563,16 +565,17 @@ console.log("Sessiya xətası:", sessionError);
           </div>
         )}
 
-        {/* Orders */}
-        {activePage === "Sifarişlər" && (
-          <div className="bg-white rounded-2xl p-6 shadow-sm">
 
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-xl font-bold text-[#4B3028]">
+                {/* Orders */}
+        {activePage === "Sifarişlər" && (
+          <div className="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
+
+            <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+              <h3 className="text-lg font-bold text-[#4B3028] sm:text-xl">
                 Sifarişlərin idarə edilməsi
               </h3>
 
-              <span className="bg-[#F5EFE6] px-4 py-2 rounded-lg font-semibold text-[#4B3028]">
+              <span className="rounded-lg bg-[#F5EFE6] px-4 py-2 text-sm font-semibold text-[#4B3028] sm:text-base">
                 Ümumi: {orders.length}
               </span>
             </div>
@@ -582,22 +585,22 @@ console.log("Sessiya xətası:", sessionError);
                 Hələlik sifariş yoxdur.
               </p>
             ) : (
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-6">
                 {orders.map((order) => (
-                  <div key={order.id} className="border rounded-xl p-5">
+                  <div key={order.id} className="rounded-xl border p-3 sm:p-5">
 
-                    <div className="flex flex-wrap justify-between gap-4 border-b pb-4">
+                    <div className="flex flex-col justify-between gap-4 border-b pb-4 sm:flex-row sm:flex-wrap">
                       <div>
-                        <h4 className="text-lg font-bold text-[#4B3028]">
+                        <h4 className="text-base font-bold text-[#4B3028] sm:text-lg">
                           Sifariş #{order.id}
                         </h4>
 
-                        <p className="text-sm text-gray-500 mt-1">
+                        <p className="mt-1 text-xs text-gray-500 sm:text-sm">
                           {new Date(order.created_at).toLocaleString("az-AZ")}
                         </p>
                       </div>
 
-                      <div>
+                      <div className="w-full sm:w-auto">
                         <span className="text-sm text-gray-500">
                           Status
                         </span>
@@ -607,7 +610,7 @@ console.log("Sessiya xətası:", sessionError);
                           onChange={(e) =>
                             updateOrderStatus(order.id, e.target.value)
                           }
-                          className="block mt-1 border rounded-lg p-2 text-[#4B3028]"
+                          className="mt-1 block w-full rounded-lg border p-2 text-sm text-[#4B3028] sm:w-auto sm:text-base"
                         >
                           <option value="pending">Gözləmədə</option>
                           <option value="confirmed">Təsdiqləndi</option>
@@ -617,45 +620,45 @@ console.log("Sessiya xətası:", sessionError);
                       </div>
                     </div>
 
-                    <div className="grid gap-4 md:grid-cols-2 py-5">
+                    <div className="grid grid-cols-1 gap-5 py-5 md:grid-cols-2">
                       <div>
-                        <h5 className="font-bold text-[#4B3028] mb-2">
+                        <h5 className="mb-2 font-bold text-[#4B3028]">
                           Müştəri məlumatları
                         </h5>
 
-                        <p className="text-gray-600">
-  Ad: {order.customer_name}
-</p>
+                        <p className="text-sm text-gray-600 sm:text-base">
+                          Ad: {order.customer_name}
+                        </p>
 
-<p className="text-gray-600">
-  Telefon: {order.phone}
-</p>
+                        <p className="text-sm text-gray-600 sm:text-base">
+                          Telefon: {order.phone}
+                        </p>
 
-<p className="text-gray-600">
-  İstifadəçi ID: {order.user_id}
-</p>
+                        <p className="text-xs text-gray-600 sm:text-sm">
+                          İstifadəçi ID: {order.user_id}
+                        </p>
                       </div>
 
                       <div>
-                        <h5 className="font-bold text-[#4B3028] mb-2">
+                        <h5 className="mb-2 font-bold text-[#4B3028]">
                           Çatdırılma ünvanı
                         </h5>
 
-                        <p className="text-gray-600">
+                        <p className="text-sm text-gray-600 sm:text-base">
                           {order.address}
                         </p>
                       </div>
                     </div>
 
                     <div className="border-t pt-4">
-                      <h5 className="font-bold text-[#4B3028] mb-3">
+                      <h5 className="mb-3 font-bold text-[#4B3028]">
                         Sifariş edilən kitablar
                       </h5>
 
                       {order.order_items.map((book) => (
                         <div
                           key={book.id}
-                          className="flex justify-between gap-3 py-2 text-gray-600"
+                          className="flex flex-col justify-between gap-1 py-2 text-sm text-gray-600 sm:flex-row sm:gap-3 sm:text-base"
                         >
                           <span>
                             {book.book_title} × {book.quantity}
@@ -667,12 +670,12 @@ console.log("Sessiya xətası:", sessionError);
                         </div>
                       ))}
 
-                      <div className="flex justify-between border-t mt-4 pt-4">
+                      <div className="mt-4 flex flex-col justify-between gap-2 border-t pt-4 sm:flex-row sm:items-center">
                         <span className="font-bold text-[#4B3028]">
                           Ümumi məbləğ
                         </span>
 
-                        <span className="text-xl font-bold text-[#4B3028]">
+                        <span className="text-lg font-bold text-[#4B3028] sm:text-xl">
                           {order.total} AZN
                         </span>
                       </div>
@@ -687,20 +690,20 @@ console.log("Sessiya xətası:", sessionError);
 
         {/* Users */}
         {activePage === "İstifadəçilər" && (
-          <div className="bg-white rounded-2xl p-6 shadow-sm">
-            <h3 className="text-xl font-bold text-[#4B3028] mb-6">
+          <div className="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
+            <h3 className="mb-5 text-lg font-bold text-[#4B3028] sm:mb-6 sm:text-xl">
               İstifadəçilər
             </h3>
 
             {users.length === 0 ? (
-              <p className="text-center py-8 text-gray-500">
+              <p className="py-8 text-center text-gray-500">
                 Hələlik istifadəçi yoxdur.
               </p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left">
+                <table className="w-full min-w-max text-left">
                   <thead>
-                    <tr className="border-b text-gray-500">
+                    <tr className="border-b text-sm text-gray-500">
                       <th className="p-3">Ad</th>
                       <th className="p-3">Email</th>
                       <th className="p-3">ID</th>

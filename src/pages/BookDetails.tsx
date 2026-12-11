@@ -1,3 +1,4 @@
+
 import { useParams, Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { getBooks } from "../data/books";
@@ -86,8 +87,8 @@ function BookDetails() {
   // Yüklənmə vəziyyəti
   if (isExternal && isLoading) {
     return (
-      <div className="min-h-screen bg-[#F5EFE6] p-12 text-center">
-        <h1 className="text-2xl font-bold text-[#4B3028]">
+      <div className="min-h-screen bg-[#F5EFE6] px-4 py-12 text-center sm:px-8 sm:py-16">
+        <h1 className="text-xl font-bold text-[#4B3028] sm:text-2xl">
           Kitab məlumatları yüklənir...
         </h1>
       </div>
@@ -97,14 +98,14 @@ function BookDetails() {
   // Xəta və ya kitab tapılmadıqda
   if (!selectedBook || (isExternal && isError)) {
     return (
-      <div className="min-h-screen bg-[#F5EFE6] p-12 text-center">
-        <h1 className="text-2xl font-bold text-[#4B3028]">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F5EFE6] px-4 py-12 text-center">
+        <h1 className="text-xl font-bold text-[#4B3028] sm:text-2xl">
           Kitab tapılmadı!
         </h1>
 
         <Link
           to="/books"
-          className="mt-6 inline-block rounded-lg bg-[#4B3028] px-6 py-3 text-white"
+          className="mt-6 inline-block rounded-lg bg-[#4B3028] px-6 py-3 text-white transition hover:bg-[#98765B]"
         >
           Kitablara qayıt
         </Link>
@@ -114,86 +115,90 @@ function BookDetails() {
 
   // Səbətə əlavə etmə funksiyası
   function handleAddToCart() {
-  const bookToAdd = selectedBook;
+    const bookToAdd = selectedBook;
 
-  if (!bookToAdd) return;
+    if (!bookToAdd) return;
 
-  const cart: CartBook[] = JSON.parse(
-    localStorage.getItem("cart") || "[]"
-  );
+    const cart: CartBook[] = JSON.parse(
+      localStorage.getItem("cart") || "[]"
+    );
 
-  const existingBook = cart.find(
-    (item) => item.id === bookToAdd.id
-  );
+    const existingBook = cart.find(
+      (item) => item.id === bookToAdd.id
+    );
 
-  if (existingBook) {
-    existingBook.quantity += 1;
-  } else {
-    cart.push({
-      ...bookToAdd,
-      quantity: 1,
-    });
+    if (existingBook) {
+      existingBook.quantity += 1;
+    } else {
+      cart.push({
+        ...bookToAdd,
+        quantity: 1,
+      });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    setMessage("Kitab səbətə uğurla əlavə edildi!");
   }
 
-  localStorage.setItem("cart", JSON.stringify(cart));
-
-  setMessage("Kitab səbətə uğurla əlavə edildi!");
-}
-
   return (
-    <div className="min-h-screen bg-[#F5EFE6] px-12 py-16">
-      <div className="mx-auto grid max-w-5xl grid-cols-2 gap-12 rounded-2xl bg-white p-10 shadow-md">
+    <div className="min-h-screen bg-[#F5EFE6] px-4 py-8 sm:px-6 sm:py-12 lg:px-12 lg:py-16">
+      <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-6 rounded-2xl bg-white p-4 shadow-md sm:gap-8 sm:p-6 md:grid-cols-2 md:gap-10 lg:gap-12 lg:p-10">
 
+        {/* Kitab şəkli */}
         {selectedBook.image ? (
-          <img
-            src={selectedBook.image}
-            alt={selectedBook.title}
-            className="h-96 w-full rounded-xl object-cover"
-          />
+          <div className="flex min-h-80 items-center justify-center rounded-xl bg-[#F5EFE6] p-3 sm:min-h-[32rem]">
+            <img
+              src={selectedBook.image}
+              alt={selectedBook.title}
+              className="max-h-[32rem] w-full rounded-xl object-contain"
+            />
+          </div>
         ) : (
-          <div className="flex h-96 items-center justify-center rounded-xl bg-[#E8D8C5] text-[#4B3028]">
+          <div className="flex min-h-72 items-center justify-center rounded-xl bg-[#E8D8C5] text-[#4B3028] sm:min-h-96">
             Kitab üz qabığı yoxdur
           </div>
         )}
 
-        <div className="flex flex-col justify-center">
+        {/* Kitab məlumatları */}
+        <div className="flex min-w-0 flex-col justify-center py-2 sm:py-4">
 
-          <span className="text-[#98765B]">
+          <span className="text-sm text-[#98765B] sm:text-base">
             {selectedBook.category}
           </span>
 
-          <h1 className="mt-4 text-4xl font-bold text-[#4B3028]">
+          <h1 className="mt-4 text-2xl font-bold text-[#4B3028] sm:text-3xl lg:text-4xl">
             {selectedBook.title}
           </h1>
 
-          <p className="mt-4 text-gray-600">
+          <p className="mt-4 text-sm text-gray-600 sm:text-base">
             Müəllif: {selectedBook.author}
           </p>
 
-          <p className="mt-6 leading-7 text-gray-600">
+          <p className="mt-6 text-sm leading-7 text-gray-600 sm:text-base">
             {selectedBook.description}
           </p>
 
-          <p className="mt-8 text-3xl font-bold text-[#4B3028]">
+          <p className="mt-6 text-2xl font-bold text-[#4B3028] sm:mt-8 sm:text-3xl">
             {selectedBook.price} AZN
           </p>
 
           <button
             onClick={handleAddToCart}
-            className="mt-8 w-fit rounded-lg bg-[#98765B] px-6 py-3 text-white transition hover:bg-[#4B3028]"
+            className="mt-6 w-full rounded-lg bg-[#98765B] px-6 py-3 text-white transition hover:bg-[#4B3028] sm:mt-8 sm:w-fit"
           >
             Səbətə əlavə et
           </button>
 
           {message && (
-            <p className="mt-4 text-green-700">
+            <p className="mt-4 text-sm text-green-700 sm:text-base">
               {message}
             </p>
           )}
 
           <Link
             to="/books"
-            className="mt-4 w-fit rounded-lg bg-[#4B3028] px-6 py-3 text-white"
+            className="mt-4 w-full rounded-lg bg-[#4B3028] px-6 py-3 text-center text-white transition hover:bg-[#98765B] sm:w-fit"
           >
             Kitablara qayıt
           </Link>

@@ -4,7 +4,6 @@ import type { Book } from "../data/books";
 import { fetchBooks } from "../services/booksService";
 import { useSearchBooksQuery } from "../services/booksApi";
 
-// Axtarış
 function normalizeText(text: string) {
   return text
     .toLocaleLowerCase("az")
@@ -22,7 +21,6 @@ function Books() {
   const [sort, setSort] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState(search);
 
-  // Debounce
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearch(search);
@@ -31,7 +29,6 @@ function Books() {
     return () => clearTimeout(timer);
   }, [search]);
 
-  // Kitabları Supabase-dən yüklə
   useEffect(() => {
     async function loadBooks() {
       try {
@@ -51,7 +48,6 @@ function Books() {
     loadBooks();
   }, []);
 
-  // Open Library ilə xarici kitab axtarışı
   const {
     data: externalData,
     isLoading,
@@ -60,7 +56,6 @@ function Books() {
     skip: debouncedSearch.trim().length < 2,
   });
 
-  // Öz kitablarımızı filtrlə
   const filteredBooks = books
     .filter((book) =>
       normalizeText(book.title).includes(normalizeText(search))
@@ -78,33 +73,30 @@ function Books() {
 
   return (
     <div className="min-h-screen bg-[#F5EFE6]">
-
-      <section className="bg-[#f1dfc3] px-6 py-16 text-center">
-        <h1 className="text-4xl font-bold text-[#4B3028]">
+      <section className="bg-[#f1dfc3] px-4 py-10 text-center sm:px-6 sm:py-14">
+        <h1 className="text-3xl font-bold text-[#4B3028] sm:text-4xl">
           Kitab kolleksiyamız
         </h1>
 
-        <p className="mt-4 text-gray-600">
+        <p className="mt-4 text-sm text-gray-600 sm:text-base">
           Sevdiyin kitabları kəşf et və öz dünyanı yarat!
         </p>
       </section>
 
-      <section className="px-6 py-10">
-
-        <div className="mb-10 flex flex-wrap items-center gap-4">
-
+      <section className="px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+        <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:flex-wrap">
           <input
             type="text"
             placeholder="Kitab axtar..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="min-w-48 flex-1 rounded-lg border border-gray-300 bg-white px-5 py-3 outline-none focus:border-[#4B3028]"
+            className="w-full min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-[#4B3028] sm:px-5"
           />
 
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="rounded-lg border border-gray-300 bg-white px-5 py-3"
+            className="w-full min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-4 py-3 sm:px-5"
           >
             <option>Bütün kateqoriyalar</option>
             <option>Roman</option>
@@ -116,21 +108,19 @@ function Books() {
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            className="rounded-lg border border-gray-300 bg-white px-5 py-3"
+            className="w-full min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-4 py-3 sm:px-5"
           >
             <option value="">Sıralama</option>
             <option value="low">Qiymət: aşağıdan yuxarı</option>
             <option value="high">Qiymət: yuxarıdan aşağı</option>
           </select>
-
         </div>
 
-        <h2 className="mb-6 text-2xl font-bold text-[#4B3028]">
+        <h2 className="mb-6 text-xl font-bold text-[#4B3028] sm:text-2xl">
           Bizim kitablarımız
         </h2>
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8">
           {loading ? (
             <p>Kitablar yüklənir...</p>
           ) : error ? (
@@ -139,35 +129,37 @@ function Books() {
             filteredBooks.map((book) => (
               <article
                 key={book.id}
-                className="overflow-hidden rounded-2xl bg-white shadow-md"
+                className="min-w-0 overflow-hidden rounded-2xl bg-white shadow-md"
               >
-                <img
-                  src={book.image}
-                  alt={book.title}
-                  className="h-72 w-full object-cover"
-                />
+                <div className="flex h-40 items-center justify-center bg-[#F5EFE6] sm:h-72">
+                  <img
+                    src={book.image}
+                    alt={book.title}
+                    className="h-full w-full object-contain p-2 sm:p-3"
+                  />
+                </div>
 
-                <div className="p-6">
-                  <span className="rounded-full bg-[#F1DFC3] px-3 py-1 text-sm text-[#4B3028]">
+                <div className="p-3 sm:p-6">
+                  <span className="inline-block rounded-full bg-[#F1DFC3] px-2 py-1 text-xs text-[#4B3028] sm:px-3 sm:text-sm">
                     {book.category}
                   </span>
 
-                  <h2 className="mt-4 text-2xl font-bold text-gray-900">
+                  <h2 className="mt-3 text-base font-bold text-gray-900 sm:mt-4 sm:text-2xl">
                     {book.title}
                   </h2>
 
-                  <p className="mt-2 text-gray-500">
+                  <p className="mt-2 text-xs text-gray-500 sm:text-base">
                     Müəllif: {book.author}
                   </p>
 
-                  <div className="mt-6 flex items-center justify-between">
-                    <span className="text-xl font-bold text-[#4B3028]">
+                  <div className="mt-4 flex flex-col items-start gap-3 sm:mt-6 sm:flex-row sm:items-center sm:justify-between">
+                    <span className="text-base font-bold text-[#4B3028] sm:text-xl">
                       {book.price} AZN
                     </span>
 
                     <Link
                       to={`/books/${book.id}`}
-                      className="rounded-lg bg-[#4B3028] px-5 py-3 text-white"
+                      className="w-full rounded-lg bg-[#4B3028] px-3 py-2 text-center text-sm text-white transition hover:bg-[#654439] sm:w-auto sm:px-5 sm:py-3 sm:text-base"
                     >
                       Ətraflı
                     </Link>
@@ -176,7 +168,6 @@ function Books() {
               </article>
             ))
           )}
-
         </div>
 
         {!loading && !error && filteredBooks.length === 0 && (
@@ -185,12 +176,9 @@ function Books() {
           </p>
         )}
 
-        {/* Open Library API ilə xarici kitablar */}
-
         {debouncedSearch.trim().length >= 2 && (
-          <section className="mt-16">
-
-            <h2 className="mb-6 text-2xl font-bold text-[#4B3028]">
+          <section className="mt-12 sm:mt-16">
+            <h2 className="mb-6 text-xl font-bold text-[#4B3028] sm:text-2xl">
               Xarici kitablar
             </h2>
 
@@ -206,50 +194,48 @@ function Books() {
               </p>
             )}
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {externalData?.docs?.slice(0, 6).map((book) => (
                 <article
                   key={book.key}
-                  className="overflow-hidden rounded-xl bg-white p-5 shadow-md"
+                  className="min-w-0 overflow-hidden rounded-xl bg-white p-3 shadow-md sm:p-5"
                 >
-
                   {book.cover_i ? (
-                    <img
-                      src={`https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`}
-                      alt={book.title}
-                      className="h-56 w-full rounded-lg object-contain"
-                    />
+                    <div className="flex h-40 items-center justify-center rounded-lg bg-[#F5EFE6] sm:h-56">
+                      <img
+                        src={`https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`}
+                        alt={book.title}
+                        className="h-full w-full rounded-lg object-contain p-2"
+                      />
+                    </div>
                   ) : (
-                    <div className="flex h-56 items-center justify-center rounded-lg bg-[#F1DFC3] text-[#4B3028]">
+                    <div className="flex h-40 items-center justify-center rounded-lg bg-[#F1DFC3] text-sm text-[#4B3028] sm:h-56">
                       Şəkil yoxdur
                     </div>
                   )}
 
-                  <h3 className="mt-4 text-lg font-bold text-[#4B3028]">
+                  <h3 className="mt-3 text-base font-bold text-[#4B3028] sm:mt-4 sm:text-lg">
                     {book.title}
                   </h3>
 
-                  <p className="mt-2 text-sm text-gray-600">
+                  <p className="mt-2 text-xs text-gray-600 sm:text-sm">
                     Müəllif: {book.author_name?.join(", ") || "Məlum deyil"}
                   </p>
 
                   {book.first_publish_year && (
-                    <p className="mt-1 text-sm text-gray-500">
+                    <p className="mt-1 text-xs text-gray-500 sm:text-sm">
                       İlk nəşr ili: {book.first_publish_year}
                     </p>
                   )}
 
                   <Link
-  to={`/books/external/${encodeURIComponent(book.key)}`}
-  className="mt-4 inline-block rounded-lg bg-[#4B3028] px-4 py-2 text-white"
->
-  Ətraflı
-</Link>
-
+                    to={`/books/external/${encodeURIComponent(book.key)}`}
+                    className="mt-4 inline-block w-full rounded-lg bg-[#4B3028] px-3 py-2 text-center text-sm text-white transition hover:bg-[#654439] sm:w-auto sm:px-4"
+                  >
+                    Ətraflı
+                  </Link>
                 </article>
               ))}
-
             </div>
 
             {externalData &&
@@ -259,10 +245,8 @@ function Books() {
                   Uyğun xarici kitab tapılmadı.
                 </p>
               )}
-
           </section>
         )}
-
       </section>
     </div>
   );

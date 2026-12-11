@@ -51,21 +51,21 @@ function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] flex items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
+    <div className="flex min-h-screen items-center justify-center bg-[#F5EFE6] px-4 py-8 sm:py-10">
+      <div className="w-full max-w-md rounded-2xl bg-white p-5 shadow-lg sm:p-8">
 
-        <h1 className="text-3xl font-bold text-center text-[#4B3028] mb-2">
+        <h1 className="mb-2 text-center text-2xl font-bold text-[#4B3028] sm:text-3xl">
           Qeydiyyat
         </h1>
 
-        <p className="text-center text-gray-500 mb-8">
+        <p className="mb-6 text-center text-sm text-gray-500 sm:mb-8 sm:text-base">
           Yeni hesab yaradın
         </p>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
 
           <div>
-            <label className="block text-[#4B3028] mb-2">
+            <label className="mb-2 block text-sm text-[#4B3028] sm:text-base">
               Ad və soyad
             </label>
             <input
@@ -74,12 +74,12 @@ function Register() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:border-[#98765B]"
+              className="w-full min-w-0 rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-[#98765B] sm:text-base"
             />
           </div>
 
           <div>
-            <label className="block text-[#4B3028] mb-2">
+            <label className="mb-2 block text-sm text-[#4B3028] sm:text-base">
               Email
             </label>
             <input
@@ -88,12 +88,12 @@ function Register() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:border-[#98765B]"
+              className="w-full min-w-0 rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-[#98765B] sm:text-base"
             />
           </div>
 
           <div>
-            <label className="block text-[#4B3028] mb-2">
+            <label className="mb-2 block text-sm text-[#4B3028] sm:text-base">
               Şifrə
             </label>
             <input
@@ -103,12 +103,12 @@ function Register() {
               onChange={(e) => setPassword(e.target.value)}
               required
               minLength={6}
-              className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:border-[#98765B]"
+              className="w-full min-w-0 rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-[#98765B] sm:text-base"
             />
           </div>
 
           <div>
-            <label className="block text-[#4B3028] mb-2">
+            <label className="mb-2 block text-sm text-[#4B3028] sm:text-base">
               Şifrəni təsdiqlə
             </label>
             <input
@@ -117,24 +117,24 @@ function Register() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
-              className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:border-[#98765B]"
+              className="w-full min-w-0 rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-[#98765B] sm:text-base"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full bg-[#4B3028] text-white py-3 rounded-lg hover:bg-[#654536] transition"
+            className="w-full rounded-lg bg-[#4B3028] py-3 text-sm text-white transition hover:bg-[#654536] sm:text-base"
           >
             Qeydiyyatdan keç
           </button>
 
         </form>
 
-        <p className="text-center text-gray-600 mt-6">
+        <p className="mt-6 text-center text-sm text-gray-600 sm:text-base">
           Artıq hesabınız var?{" "}
           <Link
             to="/login"
-            className="text-[#98765B] font-semibold hover:underline"
+            className="font-semibold text-[#98765B] hover:underline"
           >
             Daxil ol
           </Link>
