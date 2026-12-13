@@ -110,68 +110,73 @@ setOrders(
 
    // Profil məlumatlarını yenilə
   async function handleSave() {
-    if (!name.trim() || !email.trim()) {
-      alert("Bütün xanaları doldurun!");
-      return;
-    }
-
-    try {
-      setSaving(true);
-      setError("");
-
-      // Email dəyişdirilibsə Supabase Auth-da yenilə
-      if (email.trim().toLowerCase() !== email) {
-        // Email müqayisəsi aşağıda ayrıca aparılır.
-      }
-
-      const {
-        data: { user },
-        error: authError,
-      } = await supabase.auth.getUser();
-
-      if (authError) throw authError;
-      if (!user) throw new Error("İstifadəçi tapılmadı.");
-
-      const newEmail = email.trim().toLowerCase();
-
-      if (newEmail !== user.email) {
-        const { error: emailError } =
-          await supabase.auth.updateUser({
-            email: newEmail,
-          });
-
-        if (emailError) throw emailError;
-      }
-
-      const { error: profileError } = await supabase
-        .from("profiles")
-        .update({
-          full_name: name.trim(),
-        })
-        .eq("id", userId);
-
-      if (profileError) throw profileError;
-
-      setName(name.trim());
-      setEmail(newEmail);
-      setIsEditing(false);
-
-      alert(
-        newEmail !== user.email
-          ? "Ad yeniləndi. Email dəyişikliyini tamamlamaq üçün təsdiq məktubunu yoxlayın."
-          : "Məlumatlar uğurla yeniləndi!"
-      );
-    } catch (err) {
-      console.error("Profil yenilənərkən xəta:", err);
-      alert(
-        err instanceof Error
-          ? err.message
-          : "Məlumatları yeniləmək mümkün olmadı."
-      );
-    } finally {
-      setSaving(false);
-    }
+  if (!name.trim() || !email.trim()) {
+    alert("Bütün xanaları doldurun!");
+    return;
   }
+
+  try {
+    setSaving(true);
+    setError("");
+
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+
+    if (authError) throw authError;
+    if (!user) throw new Error("İstifadəçi tapılmadı.");
+
+    const newEmail = email.trim().toLowerCase();
+    const newName = name.trim();
+
+    // Ad və soyadı Supabase verilənlər bazasında yenilə
+    const { data: updatedProfile, error: profileError } =
+      await supabase
+        .from("profiles")
+        .update({ full_name: newName })
+        .eq("id", user.id)
+        .select("id, full_name")
+        .single();
+
+    if (profileError) throw profileError;
+
+    if (!updatedProfile) {
+      throw new Error("Profil məlumatları yenilənmədi.");
+    }
+
+    // Email dəyişdirilibsə Auth sistemində yenilə
+    if (newEmail !== user.email?.toLowerCase()) {
+      const { error: emailError } =
+        await supabase.auth.updateUser({
+          email: newEmail,
+        });
+
+      if (emailError) throw emailError;
+    }
+
+    // Yenilənmiş məlumatları ekranda göstər
+    setName(updatedProfile.full_name);
+    setEmail(newEmail);
+    setIsEditing(false);
+
+    alert(
+      newEmail !== user.email?.toLowerCase()
+        ? "Ad yeniləndi. Email dəyişikliyini tamamlamaq üçün təsdiq məktubunu yoxlayın."
+        : "Məlumatlar uğurla yeniləndi!"
+    );
+  } catch (err) {
+    console.error("Profil yenilənərkən xəta:", err);
+
+    alert(
+      err instanceof Error
+        ? err.message
+        : "Məlumatları yeniləmək mümkün olmadı."
+    );
+  } finally {
+    setSaving(false);
+  }
+}
 
   // Hesabdan çıxış
   async function handleLogout() {
