@@ -42,8 +42,16 @@ function Footer() {
 
           <div className="space-y-4  text-sm text-gray-400 sm:text-base">
             <p>📍 Azərbaycan</p>
-            <p>📧 info@bookstore.az</p>
-            <p>📞 +994 50 000 00 00</p>
+            <p>
+  📧{" "}
+  <a
+    href="mailto:bookstorecontact13@gmail.com"
+    className="transition hover:text-white"
+  >
+    bookstorecontact13@gmail.com
+  </a>
+</p>
+            <p>📞 +994 55 367 99 91</p>
           </div>
         </div>
 
