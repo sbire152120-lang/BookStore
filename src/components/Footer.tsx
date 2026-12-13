@@ -41,11 +41,12 @@ function Footer() {
           </h3>
 
           <div className="space-y-4  text-sm text-gray-400 sm:text-base">
-            <p>📍 Azərbaycan</p>
             <p>
   📧{" "}
   <a
-    href="mailto:bookstorecontact13@gmail.com"
+    href="https://mail.google.com/mail/?view=cm&fs=1&to=bookstorecontact13@gmail.com"
+    target="_blank"
+    rel="noopener noreferrer"
     className="transition hover:text-white"
   >
     bookstorecontact13@gmail.com
