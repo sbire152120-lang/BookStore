@@ -1,7 +1,7 @@
-
 import { useParams, Link, useLocation } from "react-router-dom";
-import { useState } from "react";
-import { getBooks } from "../data/books";
+import { useState, useEffect } from "react";
+import type { Book } from "../data/books";
+import { fetchBooks } from "../services/booksService";
 import {
   useGetBookDetailsQuery,
   useGetBookAuthorQuery,
@@ -21,15 +21,56 @@ type CartBook = {
 function BookDetails() {
   const { id } = useParams();
   const location = useLocation();
-  const [message, setMessage] = useState("");
 
-  // URL-in xarici kitaba aid olub-olmadığını yoxlayırıq
+  const [message, setMessage] = useState("");
+  const [localBook, setLocalBook] = useState<Book | undefined>();
+  const [localLoading, setLocalLoading] = useState(true);
+  const [localError, setLocalError] = useState(false);
+
   const isExternal = location.pathname.includes("/books/external/");
 
-  // Öz kitablarımızı tapırıq
-  const localBook = !isExternal
-    ? getBooks().find((item) => item.id === id)
-    : undefined;
+  // Öz kitablarımızı Supabase-dən tapırıq
+  useEffect(() => {
+    if (isExternal || !id) {
+      setLocalLoading(false);
+      return;
+    }
+
+    let active = true;
+
+    async function loadLocalBook() {
+      try {
+        setLocalLoading(true);
+        setLocalError(false);
+
+        const books = await fetchBooks();
+
+        const foundBook = books.find(
+          (item) => String(item.id) === String(id)
+        );
+
+        if (active) {
+          setLocalBook(foundBook);
+        }
+      } catch (error) {
+        console.error("Kitabı yükləmək mümkün olmadı:", error);
+
+        if (active) {
+          setLocalError(true);
+        }
+      } finally {
+        if (active) {
+          setLocalLoading(false);
+        }
+      }
+    }
+
+    loadLocalBook();
+
+    return () => {
+      active = false;
+    };
+  }, [id, isExternal]);
 
   // Open Library-dən kitab məlumatlarını alırıq
   const {
@@ -50,7 +91,6 @@ function BookDetails() {
     }
   );
 
-  // Xarici kitabın məlumatlarını hazırlayırıq
   const externalDescription =
     typeof externalBook?.description === "string"
       ? externalBook.description
@@ -60,6 +100,7 @@ function BookDetails() {
     (cover) => cover > 0
   );
 
+  // Kitab məlumatlarını hazırlayırıq
   const selectedBook: CartBook | undefined = isExternal
     ? externalBook
       ? {
@@ -85,7 +126,10 @@ function BookDetails() {
       : undefined;
 
   // Yüklənmə vəziyyəti
-  if (isExternal && isLoading) {
+  if (
+    (isExternal && isLoading) ||
+    (!isExternal && localLoading)
+  ) {
     return (
       <div className="min-h-screen bg-[#F5EFE6] px-4 py-12 text-center sm:px-8 sm:py-16">
         <h1 className="text-xl font-bold text-[#4B3028] sm:text-2xl">
@@ -96,11 +140,17 @@ function BookDetails() {
   }
 
   // Xəta və ya kitab tapılmadıqda
-  if (!selectedBook || (isExternal && isError)) {
+  if (
+    !selectedBook ||
+    (isExternal && isError) ||
+    localError
+  ) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#F5EFE6] px-4 py-12 text-center">
         <h1 className="text-xl font-bold text-[#4B3028] sm:text-2xl">
-          Kitab tapılmadı!
+          {localError
+            ? "Kitab məlumatlarını yükləmək mümkün olmadı!"
+            : "Kitab tapılmadı!"}
         </h1>
 
         <Link
@@ -147,11 +197,11 @@ function BookDetails() {
 
         {/* Kitab şəkli */}
         {selectedBook.image ? (
-          <div className="flex min-h-80 items-center justify-center rounded-xl bg-[#F5EFE6] p-3 sm:min-h-[32rem]">
+          <div className="flex min-h-80 items-center justify-center rounded-xl bg-[#F5EFE6] p-3 sm:min-h-128">
             <img
               src={selectedBook.image}
               alt={selectedBook.title}
-              className="max-h-[32rem] w-full rounded-xl object-contain"
+              className="max-h-128 w-full rounded-xl object-contain"
             />
           </div>
         ) : (
@@ -162,7 +212,6 @@ function BookDetails() {
 
         {/* Kitab məlumatları */}
         <div className="flex min-w-0 flex-col justify-center py-2 sm:py-4">
-
           <span className="text-sm text-[#98765B] sm:text-base">
             {selectedBook.category}
           </span>
@@ -202,7 +251,6 @@ function BookDetails() {
           >
             Kitablara qayıt
           </Link>
-
         </div>
       </div>
     </div>
