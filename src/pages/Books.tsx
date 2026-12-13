@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import type { Book } from "../data/books";
 import { fetchBooks } from "../services/booksService";
 import { useSearchBooksQuery } from "../services/booksApi";
@@ -17,7 +17,10 @@ function Books() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("Bütün kateqoriyalar");
+  const [searchParams] = useSearchParams();
+  const [category, setCategory] = useState(
+  searchParams.get("category") || "Bütün kateqoriyalar"
+);
   const [sort, setSort] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState(search);
 

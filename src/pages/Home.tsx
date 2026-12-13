@@ -145,52 +145,52 @@ function Home() {
 
           <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
             <Link
-              to="/books"
-              className="flex min-w-0 flex-col items-center justify-center rounded-2xl bg-blue-100 px-3 py-7 text-center transition hover:-translate-y-1 hover:shadow-xl sm:p-6 md:p-8"
-            >
-              <h3 className="text-xl font-bold text-blue-800 sm:text-2xl">
-                Roman
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-gray-600 sm:text-base">
-                Maraqlı hekayələr və əsərlər
-              </p>
-            </Link>
+  to="/books?category=Roman"
+  className="flex min-w-0 flex-col items-center justify-center rounded-2xl bg-blue-100 px-3 py-7 text-center transition hover:-translate-y-1 hover:shadow-xl sm:p-6 md:p-8"
+>
+  <h3 className="text-xl font-bold text-blue-800 sm:text-2xl">
+    Roman
+  </h3>
+  <p className="mt-2 text-sm leading-6 text-gray-600 sm:text-base">
+    Maraqlı hekayələr və əsərlər
+  </p>
+</Link>
 
-            <Link
-              to="/books"
-              className="flex min-w-0 flex-col items-center justify-center rounded-2xl bg-purple-100 px-3 py-7 text-center transition hover:-translate-y-1 hover:shadow-xl sm:p-6 md:p-8"
-            >
-              <h3 className="text-xl font-bold text-purple-800 sm:text-2xl">
-                Detektiv
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-gray-600 sm:text-base">
-                Sirli və həyəcanlı hadisələr
-              </p>
-            </Link>
+<Link
+  to="/books?category=Detektiv"
+  className="flex min-w-0 flex-col items-center justify-center rounded-2xl bg-purple-100 px-3 py-7 text-center transition hover:-translate-y-1 hover:shadow-xl sm:p-6 md:p-8"
+>
+  <h3 className="text-xl font-bold text-purple-800 sm:text-2xl">
+    Detektiv
+  </h3>
+  <p className="mt-2 text-sm leading-6 text-gray-600 sm:text-base">
+    Sirli və həyəcanlı hadisələr
+  </p>
+</Link>
 
-            <Link
-              to="/books"
-              className="flex min-w-0 flex-col items-center justify-center rounded-2xl bg-orange-100 px-3 py-7 text-center transition hover:-translate-y-1 hover:shadow-xl sm:p-6 md:p-8"
-            >
-              <h3 className="text-xl font-bold text-orange-800 sm:text-2xl">
-                Fantastika
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-gray-600 sm:text-base">
-                Xəyali və fərqli dünyalar
-              </p>
-            </Link>
+<Link
+  to="/books?category=Fantastika"
+  className="flex min-w-0 flex-col items-center justify-center rounded-2xl bg-orange-100 px-3 py-7 text-center transition hover:-translate-y-1 hover:shadow-xl sm:p-6 md:p-8"
+>
+  <h3 className="text-xl font-bold text-orange-800 sm:text-2xl">
+    Fantastika
+  </h3>
+  <p className="mt-2 text-sm leading-6 text-gray-600 sm:text-base">
+    Xəyali və fərqli dünyalar
+  </p>
+</Link>
 
-            <Link
-              to="/books"
-              className="flex min-w-0 flex-col items-center justify-center rounded-2xl bg-green-100 px-3 py-7 text-center transition hover:-translate-y-1 hover:shadow-xl sm:p-6 md:p-8"
-            >
-              <h3 className="text-xl font-bold text-green-800 sm:text-2xl">
-                Psixologiya
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-gray-600 sm:text-base">
-                İnsan və düşüncə dünyası
-              </p>
-            </Link>
+<Link
+  to="/books?category=Psixologiya"
+  className="flex min-w-0 flex-col items-center justify-center rounded-2xl bg-green-100 px-3 py-7 text-center transition hover:-translate-y-1 hover:shadow-xl sm:p-6 md:p-8"
+>
+  <h3 className="text-xl font-bold text-green-800 sm:text-2xl">
+    Psixologiya
+  </h3>
+  <p className="mt-2 text-sm leading-6 text-gray-600 sm:text-base">
+    İnsan və düşüncə dünyası
+  </p>
+</Link>
           </div>
         </section>
 
