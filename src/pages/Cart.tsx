@@ -19,22 +19,27 @@ function Cart() {
 
   const navigate = useNavigate();
 
-  function removeBook(id: string) {
-    const updatedCart = cart.filter((book) => book.id !== id);
-
+  function updateCart(updatedCart: CartBook[]) {
     setCart(updatedCart);
     localStorage.setItem("cart", JSON.stringify(updatedCart));
+  }
+
+  function removeBook(id: string) {
+    const updatedCart = cart.filter((book) => book.id !== id);
+    updateCart(updatedCart);
   }
 
   function changeQuantity(id: string, amount: number) {
     const updatedCart = cart.map((book) =>
       book.id === id
-        ? { ...book, quantity: Math.max(1, book.quantity + amount) }
+        ? {
+            ...book,
+            quantity: Math.max(1, (book.quantity || 1) + amount),
+          }
         : book
     );
 
-    setCart(updatedCart);
-    localStorage.setItem("cart", JSON.stringify(updatedCart));
+    updateCart(updatedCart);
   }
 
   const total = cart.reduce(
@@ -59,7 +64,6 @@ function Cart() {
               key={book.id}
               className="mb-5 flex flex-row items-center gap-3 border-b pb-5 sm:mb-8 sm:gap-6 sm:pb-6"
             >
-              {/* Kitab şəkli */}
               <div className="flex h-28 w-20 shrink-0 items-center justify-center rounded-lg bg-[#F5EFE6] p-2 sm:h-32 sm:w-24 sm:p-3">
                 {book.image ? (
                   <img
@@ -74,7 +78,6 @@ function Cart() {
                 )}
               </div>
 
-              {/* Kitab məlumatları */}
               <div className="min-w-0 flex-1">
                 <h2 className="wrap-break-word text-sm font-bold text-[#4B3028] sm:text-xl">
                   {book.title}
@@ -88,7 +91,6 @@ function Cart() {
                   {book.price} AZN
                 </p>
 
-                {/* Miqdar düymələri */}
                 <div className="mt-3 flex items-center gap-3 sm:gap-4">
                   <button
                     onClick={() => changeQuantity(book.id, -1)}
@@ -110,7 +112,6 @@ function Cart() {
                 </div>
               </div>
 
-              {/* Sil düyməsi */}
               <button
                 onClick={() => removeBook(book.id)}
                 className="shrink-0 rounded-lg bg-red-100 px-2 py-2 text-xs text-red-700 transition hover:bg-red-200 sm:px-4 sm:text-sm"
@@ -121,7 +122,6 @@ function Cart() {
           ))
         )}
 
-        {/* Ümumi məbləğ */}
         <div className="mt-6 flex flex-col gap-2 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-lg font-bold text-[#4B3028] sm:text-xl">
             Ümumi məbləğ:
@@ -132,7 +132,6 @@ function Cart() {
           </span>
         </div>
 
-        {/* Sifarişi tamamlamaq */}
         <button
           onClick={() => navigate("/checkout")}
           disabled={cart.length === 0}
