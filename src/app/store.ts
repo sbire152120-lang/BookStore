@@ -1,7 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { booksApi } from "../services/booksApi";
 
-export const store = configureStore({                    // redux store yaradıldı
+export const store = configureStore({                    
   reducer: {
     [booksApi.reducerPath]: booksApi.reducer,       
   },
