@@ -57,7 +57,7 @@ export async function deleteBook(id: string): Promise<void> {
   if (error) throw error;
 }
 
-// Köhnə localStorage kitablarını Supabase-ə köçürür
+
 export async function migrateLocalBooksIfEmpty(): Promise<Book[]> {
   const existingBooks = await fetchBooks();
 

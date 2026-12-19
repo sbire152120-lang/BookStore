@@ -81,184 +81,340 @@ function Home() {
 {/* Hero Section */}
 <section
   id="home"
-  className="flex w-full flex-col items-center justify-between gap-8 bg-[#f1dfc3] px-4 py-10 sm:px-8 sm:py-14 md:flex-row md:gap-10 md:px-12 md:py-16 lg:gap-14"
+  className="relative isolate flex min-h-155 w-full items-center overflow-hidden bg-[#f1dfc3] px-5 py-12 sm:px-10 md:min-h-162.5 md:px-12 lg:px-16"
 >
-  {/* Text */}
-  <div className="flex w-full min-w-0 max-w-xl flex-col items-center gap-5 text-center md:flex-1 md:items-start md:text-left">
+  {/* Library Image */}
+  <div className="absolute inset-y-0 right-0 w-full md:w-[75%]">
+    <img
+      src="/hero-library.jpg"
+      alt="Kitablarla dolu kitabxana"
+      className="h-full w-full object-cover object-center"
+    />
 
-  <span className="inline-block rounded-full bg-[#eecfa2] px-4 py-2 text-xs font-semibold text-[#2b1c17] sm:text-sm">
-    Kitabsevərlərin ünvanı
-  </span>
+    {/* Color transition */}
+<div className="absolute inset-0 bg-gradient-to-r from-[#f1dfc3] from-0% via-[#f1dfc3]/70 via-12% via-[#f1dfc3]/25 via-28% to-transparent to-48%" />
+    
+    {/* Mobile overlay */}
+    <div className="absolute inset-0 bg-[#f1dfc3]/75 md:hidden" />
+  </div>
 
-  <h2 className="w-full text-3xl font-bold leading-[1.2] text-gray-900 sm:text-4xl lg:text-5xl xl:text-6xl">
-    Kitablarla yeni dünyalar kəşf et!
-  </h2>
+  {/* Decorative Book Illustrations */}
 
-  <p className="mx-auto max-w-lg text-sm leading-8 text-gray-600 sm:text-base md:mx-0 lg:text-lg">
-    Sevdiyin kitabları bir ünvanda tap. Yeni biliklər
-    qazan, fərqli dünyaları kəşf et və oxumağın
-    zövqünü bizimlə yaşa!
-  </p>
-
-  <Link
-    to="/books"
-    className="inline-block rounded-lg bg-[#2b1c17] px-6 py-3 text-sm font-semibold text-[#eedabb] transition duration-300 hover:bg-[#493329] sm:px-7 sm:text-base"
-  >
-    Kitabları kəşf et →
-  </Link>
-
-  <p className="text-xs leading-6 text-gray-500 sm:text-sm">
-    Oxu, öyrən və öz dünyanı yarat!
-  </p>
-
+{/* Top Left Book */}
+<div className="pointer-events-none absolute -left-7 -top-8 z-5 hidden opacity-40 md:block">
+  <svg viewBox="0 0 220 160" width="220" fill="none">
+    <path
+      d="M8 35 Q65 0 110 48 Q155 0 212 30 L212 125 Q155 100 110 145 Q65 100 8 125 Z"
+      stroke="#b99570"
+      strokeWidth="3"
+    />
+    <path
+      d="M110 48 V145 M25 48 Q65 35 92 58 M25 72 Q65 59 92 82 M25 96 Q65 83 92 106 M128 58 Q165 35 195 43 M128 82 Q165 59 195 67 M128 106 Q165 83 195 91"
+      stroke="#b99570"
+      strokeWidth="2"
+    />
+  </svg>
 </div>
 
-  {/* Image */}
-  <div className="w-full min-w-0 max-w-xl md:flex-1">
-    <img
-      src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1000"
-      alt="Kitablarla dolu kitabxana"
-      className="h-60 w-full rounded-2xl object-cover shadow-xl sm:h-80 md:h-96"
+{/* Bottom Left Book */}
+<div className="pointer-events-none absolute -bottom-10 -left-8 z-5 hidden opacity-35 md:block">
+  <svg viewBox="0 0 220 160" width="220" fill="none">
+    <path
+      d="M8 35 Q65 0 110 48 Q155 0 212 30 L212 125 Q155 100 110 145 Q65 100 8 125 Z"
+      stroke="#b99570"
+      strokeWidth="3"
     />
+    <path
+      d="M110 48 V145 M25 48 Q65 35 92 58 M25 72 Q65 59 92 82 M25 96 Q65 83 92 106 M128 58 Q165 35 195 43 M128 82 Q165 59 195 67 M128 106 Q165 83 195 91"
+      stroke="#b99570"
+      strokeWidth="2"
+    />
+  </svg>
+</div>
+
+{/* Bottom Right Book */}
+<div className="pointer-events-none absolute -bottom-8 right-[34%] z-5 hidden opacity-35 lg:block">
+  <svg viewBox="0 0 220 160" width="200" fill="none">
+    <path
+      d="M8 35 Q65 0 110 48 Q155 0 212 30 L212 125 Q155 100 110 145 Q65 100 8 125 Z"
+      stroke="#b99570"
+      strokeWidth="3"
+    />
+    <path
+      d="M110 48 V145 M25 48 Q65 35 92 58 M25 72 Q65 59 92 82 M25 96 Q65 83 92 106 M128 58 Q165 35 195 43 M128 82 Q165 59 195 67 M128 106 Q165 83 195 91"
+      stroke="#b99570"
+      strokeWidth="2"
+    />
+  </svg>
+</div>
+
+  {/* Content */}
+  <div className="relative z-10 mx-auto flex w-full max-w-7xl">
+    <div className="flex w-full flex-col items-center gap-6 text-center md:w-[58%] md:items-start md:text-left">
+
+      <span className="inline-flex items-center gap-2 rounded-full bg-[#eecfa2] px-5 py-3 text-sm font-semibold text-[#4b3028]">
+        <span className="text-xl">📖</span>
+        Kitabsevərlərin ünvanı
+      </span>
+
+      <h2 className="w-full max-w-250 font-serif text-6xl font-black leading-[1.05] tracking-[-0.045em] text-[#4b3028] sm:text-7xl md:text-8xl lg:text-[100px] xl:text-[110px]">
+  Kitablarla yeni dünyalar kəşf et!
+</h2>
+
+      <p className="max-w-xl text-base font-medium leading-[1.7] text-[#4b3028] sm:text-lg lg:text-xl">
+  Sevdiyin kitabları bir ünvanda tap. Yeni biliklər
+  qazan, fərqli dünyaları kəşf et və oxumağın
+  zövqünü bizimlə yaşa!
+</p>
+
+      <Link
+        to="/books"
+        className="inline-flex items-center gap-3 rounded-full bg-[#4b3028] px-9 py-4 text-base font-semibold text-[#f8ead5] shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#654638]"
+      >
+        Kitabları kəşf et
+        <span className="text-xl">→</span>
+      </Link>
+
+      <p className="text-sm italic font-medium text-[#4b3028] sm:text-base lg:text-lg">
+  Oxu, öyrən və öz dünyanı yarat!
+</p>
+
+    </div>
   </div>
 </section>
 
 
         {/* Categories */}
-        <section
-          id="categories"
-          className="w-full bg-[#F5EFE6] px-4 py-14 sm:px-8 sm:py-16 md:px-12 md:py-20"
-        >
-          <div className="mb-10 text-center sm:mb-12">
-            <span className="font-semibold text-blue-600">
-              Kateqoriyalar
-            </span>
-
-            <h2 className="mt-3 text-2xl font-bold text-gray-900 sm:text-3xl md:text-4xl">
-              Sevimli janrını seç!
-            </h2>
-
-            <p className="mt-3 text-sm text-gray-500 sm:text-base">
-              Hər zövqə uyğun kitablar səni gözləyir.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
-            <Link
-  to="/books?category=Roman"
-  className="flex min-w-0 flex-col items-center justify-center rounded-2xl bg-blue-100 px-3 py-7 text-center transition hover:-translate-y-1 hover:shadow-xl sm:p-6 md:p-8"
+<section
+  id="categories"
+  className="w-full bg-[#f7f0e7] px-4 py-14 sm:px-8 sm:py-16 md:px-12 md:py-20"
 >
-  <h3 className="text-xl font-bold text-blue-800 sm:text-2xl">
-    Roman
-  </h3>
-  <p className="mt-2 text-sm leading-6 text-gray-600 sm:text-base">
-    Maraqlı hekayələr və əsərlər
-  </p>
-</Link>
+  <div className="mx-auto max-w-6xl">
+    <div className="mb-12 text-center sm:mb-14">
+      <span className="text-sm font-bold tracking-widest text-[#5b4b3e] uppercase sm:text-base">
+        Kateqoriyalar
+      </span>
 
-<Link
-  to="/books?category=Detektiv"
-  className="flex min-w-0 flex-col items-center justify-center rounded-2xl bg-purple-100 px-3 py-7 text-center transition hover:-translate-y-1 hover:shadow-xl sm:p-6 md:p-8"
+      <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl md:text-5xl">
+        Sevimli janrını seç!
+      </h2>
+
+      <p className="mt-3 text-base font-medium text-gray-600 sm:text-lg">
+        Hər zövqə uyğun kitablar səni gözləyir.
+      </p>
+    </div>
+
+    <div className="grid grid-cols-2 gap-5 sm:gap-6 lg:grid-cols-4 lg:gap-7">
+      {/* Roman */}
+      <Link
+        to="/books?category=Roman"
+        className="group flex min-w-0 flex-col items-center text-center focus:outline-none"
+      >
+        <div className="flex aspect-[1.55/1] w-full items-center justify-center rounded-2xl bg-[#264233] transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[10px_10px_20px_-4px_rgba(0,0,0,0.28)]">
+          <svg
+            className="h-16 w-16 text-white sm:h-20 sm:w-20"
+            viewBox="0 0 64 64"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M12 18c6.5-2.5 14-2.5 20 2v28c-6-4.5-13.5-4.5-20-2V18z" />
+            <path d="M52 18c-6.5-2.5-14-2.5-20 2v28c6-4.5 13.5-4.5 20-2V18z" />
+            <path d="M44 13c2 4 1.5 8.5-2 11.5" />
+            <path d="M46 17c3.5.5 6 2.5 7 5" />
+          </svg>
+        </div>
+
+        <h3 className="mt-4 text-base font-extrabold tracking-wider text-gray-900 uppercase sm:text-lg">
+          Roman
+        </h3>
+        <span className="mt-1 inline-flex items-center text-xs font-semibold text-[#6b5e51] transition group-hover:text-gray-900 group-hover:underline sm:text-sm">
+          Kəşf et <span className="ml-1">→</span>
+        </span>
+      </Link>
+
+      {/* Detektiv */}
+      <Link
+        to="/books?category=Detektiv"
+        className="group flex min-w-0 flex-col items-center text-center focus:outline-none"
+      >
+        <div className="flex aspect-[1.55/1] w-full items-center justify-center rounded-2xl bg-[#c1864a] transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[10px_10px_20px_-4px_rgba(0,0,0,0.28)]">
+          <svg
+            className="h-16 w-16 text-white sm:h-20 sm:w-20"
+            viewBox="0 0 64 64"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <circle cx="28" cy="28" r="13" />
+            <circle cx="28" cy="28" r="8.5" />
+            <path d="M37.5 37.5L51 51" />
+            <path d="M46.5 46.5L51 51" strokeWidth="3.2" />
+          </svg>
+        </div>
+
+        <h3 className="mt-4 text-base font-extrabold tracking-wider text-gray-900 uppercase sm:text-lg">
+          Detektiv
+        </h3>
+        <span className="mt-1 inline-flex items-center text-xs font-semibold text-[#6b5e51] transition group-hover:text-gray-900 group-hover:underline sm:text-sm">
+          Kəşf et <span className="ml-1">→</span>
+        </span>
+      </Link>
+
+      {/* Fantastika */}
+      <Link
+        to="/books?category=Fantastika"
+        className="group flex min-w-0 flex-col items-center text-center focus:outline-none"
+      >
+        <div className="flex aspect-[1.55/1] w-full items-center justify-center rounded-2xl bg-[#a85333] transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[10px_10px_20px_-4px_rgba(0,0,0,0.28)]">
+          <svg
+            className="h-16 w-16 text-white sm:h-20 sm:w-20"
+            viewBox="0 0 64 64"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <circle cx="32" cy="32" r="11" />
+            <path d="M13 38c6 4 23 3 38-6" />
+            <path d="M17 22l1.5 3.5L22 27l-3.5 1.5L17 32l-1.5-3.5L12 27l3.5-1.5L17 22z" />
+            <circle cx="47" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+
+        <h3 className="mt-4 text-base font-extrabold tracking-wider text-gray-900 uppercase sm:text-lg">
+          Fantastika
+        </h3>
+        <span className="mt-1 inline-flex items-center text-xs font-semibold text-[#6b5e51] transition group-hover:text-gray-900 group-hover:underline sm:text-sm">
+          Kəşf et <span className="ml-1">→</span>
+        </span>
+      </Link>
+
+      {/* Psixologiya */}
+      <Link
+        to="/books?category=Psixologiya"
+        className="group flex min-w-0 flex-col items-center text-center focus:outline-none"
+      >
+        <div className="flex aspect-[1.55/1] w-full items-center justify-center rounded-2xl bg-[#132238] transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[10px_10px_20px_-4px_rgba(0,0,0,0.28)]">
+          <svg
+            className="h-16 w-16 text-white sm:h-20 sm:w-20"
+            viewBox="0 0 64 64"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M32 14c-8.5 0-14 5.8-14 13.8 0 4.6 2 8.2 4.5 11.2 1.6 1.9 2.5 4.2 2.5 7v4h14v-3.5c0-2.5 1.3-4.6 3.5-5.8 4.2-2.3 6.5-6.1 6.5-11.9C46 19.8 40.5 14 32 14z" />
+            <path d="M26 28c0-3 2.5-5.5 5.5-5.5 2.3 0 4.2 1.3 5 3.3 2.2.3 3.5 2.1 3.5 4.2 0 2.5-2 4.5-4.5 4.5h-7c-2.2 0-4-1.8-4-4 0-1.4.7-2.2 1.5-2.5z" />
+            <path d="M26 54h12" />
+          </svg>
+        </div>
+
+        <h3 className="mt-4 text-base font-extrabold tracking-wider text-gray-900 uppercase sm:text-lg">
+          Psixologiya
+        </h3>
+        <span className="mt-1 inline-flex items-center text-xs font-semibold text-[#6b5e51] transition group-hover:text-gray-900 group-hover:underline sm:text-sm">
+          Kəşf et <span className="ml-1">→</span>
+        </span>
+      </Link>
+    </div>
+  </div>
+</section>
+
+       {/* Featured Books */}
+<section
+  id="books"
+  className="w-full bg-[#F5EFE6] px-4 py-14 sm:px-8 sm:py-16 md:px-12 md:py-20"
 >
-  <h3 className="text-xl font-bold text-purple-800 sm:text-2xl">
-    Detektiv
-  </h3>
-  <p className="mt-2 text-sm leading-6 text-gray-600 sm:text-base">
-    Sirli və həyəcanlı hadisələr
-  </p>
-</Link>
+  <div className="mx-auto max-w-6xl">
+    <div className="mb-12 text-center sm:mb-14">
+      <span className="text-sm font-bold tracking-widest text-[#6e4f3a] uppercase sm:text-base">
+        Kitab kolleksiyamız
+      </span>
 
-<Link
-  to="/books?category=Fantastika"
-  className="flex min-w-0 flex-col items-center justify-center rounded-2xl bg-orange-100 px-3 py-7 text-center transition hover:-translate-y-1 hover:shadow-xl sm:p-6 md:p-8"
->
-  <h3 className="text-xl font-bold text-orange-800 sm:text-2xl">
-    Fantastika
-  </h3>
-  <p className="mt-2 text-sm leading-6 text-gray-600 sm:text-base">
-    Xəyali və fərqli dünyalar
-  </p>
-</Link>
+      <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#3b281e] sm:text-4xl md:text-5xl">
+        Populyar kitablar
+      </h2>
 
-<Link
-  to="/books?category=Psixologiya"
-  className="flex min-w-0 flex-col items-center justify-center rounded-2xl bg-green-100 px-3 py-7 text-center transition hover:-translate-y-1 hover:shadow-xl sm:p-6 md:p-8"
->
-  <h3 className="text-xl font-bold text-green-800 sm:text-2xl">
-    Psixologiya
-  </h3>
-  <p className="mt-2 text-sm leading-6 text-gray-600 sm:text-base">
-    İnsan və düşüncə dünyası
-  </p>
-</Link>
-          </div>
-        </section>
+      <p className="mt-3 text-base font-medium text-[#5c4636] sm:text-lg">
+        Oxucularımızın ən çox sevdiyi kitablarla tanış ol.
+      </p>
+    </div>
 
-        {/* Featured Books */}
-        <section
-          id="books"
-          className="w-full bg-[#F5EFE6] px-4 py-14 sm:px-8 sm:py-16 md:px-12 md:py-20"
-        >
-          <div className="mb-10 text-center sm:mb-12">
-            <span className="font-semibold text-blue-600">
-              Kitab kolleksiyamız
-            </span>
+    <div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+      {featuredBooks.map((book) => {
+        const isAdded = addedBookId === book.id;
 
-            <h2 className="mt-3 text-2xl font-bold text-gray-900 sm:text-3xl md:text-4xl">
-              Populyar kitablar
-            </h2>
+        const categoryColorMap: Record<string, string> = {
+          Roman: "text-[#264233]",
+          Detektiv: "text-[#9c642c]",
+          Fantastika: "text-[#a85333]",
+          Psixologiya: "text-[#3b281e]",
+        };
 
-            <p className="mt-3 text-sm text-gray-500 sm:text-base">
-              Oxucularımızın ən çox sevdiyi kitablarla tanış ol.
-            </p>
-          </div>
+        const categoryTextClass =
+          categoryColorMap[book.category] ?? "text-[#4a3525]";
 
-          <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {featuredBooks.map((book) => (
-              <article
-                key={book.id}
-                className="min-w-0 overflow-hidden rounded-2xl bg-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+        return (
+          <article
+            key={book.id}
+            className="group flex min-w-0 flex-col justify-between bg-[#F5EFE6] transition-transform duration-300 hover:-translate-y-1"
+          >
+            <div>
+              <div className="flex h-80 w-full items-center justify-center bg-[#F5EFE6] p-3 sm:h-96">
+                <img
+                  src={book.image}
+                  alt={book.title}
+                  className="h-full w-full object-contain drop-shadow-[8px_6px_12px_rgba(59,40,30,0.24)] transition-all duration-300 group-hover:scale-[1.03] group-hover:drop-shadow-[14px_10px_18px_rgba(59,40,30,0.38)]"
+                />
+              </div>
+
+              <div className="px-2 pt-5 pb-4 sm:px-3">
+                <span
+                  className={`text-xs font-bold tracking-[0.16em] uppercase ${categoryTextClass}`}
+                >
+                  {book.category}
+                </span>
+
+                <h3 className="mt-2.5 wrap-break-word text-xl font-extrabold leading-snug text-[#3b281e] sm:text-2xl">
+                  {book.title}
+                </h3>
+
+                <p className="mt-1.5 text-sm font-medium text-[#6e5847] sm:text-base">
+                  {book.author}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-[#e3d6c3] px-2 pt-4 sm:px-3">
+              <span className="text-lg font-extrabold tracking-tight text-[#3b281e] sm:text-xl">
+                {book.price} AZN
+              </span>
+
+              <button
+                type="button"
+                onClick={() => handleAddToCart(book)}
+                className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition sm:px-5 ${
+                  isAdded
+                    ? "bg-[#264233] text-[#F5EFE6]"
+                    : "bg-[#3b281e] text-[#F5EFE6] hover:bg-[#573c2d]"
+                }`}
               >
-                <div className="flex h-80 w-full items-center justify-center bg-[#F5EFE6] p-3 sm:h-96">
-                  <img
-                    src={book.image}
-                    alt={book.title}
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-
-                <div className="p-5 sm:p-6">
-                  <span className="inline-block rounded-full bg-blue-100 px-3 py-1 text-sm font-semibold text-blue-700">
-                    {book.category}
-                  </span>
-
-                  <h3 className="mt-4 wrap-break-word text-xl font-bold text-gray-900 sm:text-2xl">
-                    {book.title}
-                  </h3>
-
-                  <p className="mt-2 text-sm text-gray-500 sm:text-base">
-                    Müəllif: {book.author}
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-lg font-bold text-blue-600 sm:text-xl">
-                      {book.price} AZN
-                    </span>
-
-                    <button
-                      onClick={() => handleAddToCart(book)}
-                      className="rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 sm:px-5 sm:text-base"
-                    >
-                      {addedBookId === book.id
-                        ? "Əlavə edildi ✓"
-                        : "Səbətə əlavə et"}
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+                {isAdded ? "Əlavə edildi ✓" : "Səbətə əlavə et"}
+              </button>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
       </main>
 
       <Footer />

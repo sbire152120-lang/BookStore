@@ -40,21 +40,23 @@ export const initialBooks: Book[] = [
 
 const STORAGE_KEY = "bookstore_books";
 
-export function getBooks(): Book[] {
-  const savedBooks = localStorage.getItem(STORAGE_KEY);
 
-  if (savedBooks === null) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(initialBooks));
+export function getBooks(): Book[] {
+  const savedBooks = localStorage.getItem(STORAGE_KEY); // yaddaşdan məlumatı oxuyur
+
+  if (savedBooks === null) {                    
+    localStorage.setItem(STORAGE_KEY,         
+    JSON.stringify(initialBooks));              
     return initialBooks;
   }
 
-  try {
+  try {                                 
     return JSON.parse(savedBooks);
   } catch {
     return initialBooks;
   }
 }
-
+  
 export function saveBooks(books: Book[]) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
 }
