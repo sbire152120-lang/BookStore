@@ -188,7 +188,10 @@ function BookDetails() {
 
     localStorage.setItem("cart", JSON.stringify(cart));
 
-    setMessage("Kitab səbətə uğurla əlavə edildi!");
+// Header-də səbət sayını dərhal yeniləyirik
+window.dispatchEvent(new Event("cartUpdated"));
+
+setMessage("Kitab səbətə uğurla əlavə edildi!");
   }
 
   return (
@@ -233,11 +236,27 @@ function BookDetails() {
           </p>
 
           <button
-            onClick={handleAddToCart}
-            className="mt-6 w-full rounded-lg bg-[#98765B] px-6 py-3 text-white transition hover:bg-[#4B3028] sm:mt-8 sm:w-fit"
-          >
-            Səbətə əlavə et
-          </button>
+  onClick={handleAddToCart}
+  className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-[#98765B] px-6 py-3 font-medium text-white transition hover:bg-[#4B3028] sm:mt-8 sm:w-fit"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <circle cx="9" cy="21" r="1" />
+    <circle cx="20" cy="21" r="1" />
+    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+  </svg>
+
+  Səbətə əlavə et
+</button>
 
           {message && (
             <p className="mt-4 text-sm text-green-700 sm:text-base">

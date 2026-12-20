@@ -20,9 +20,10 @@ function Cart() {
   const navigate = useNavigate();
 
   function updateCart(updatedCart: CartBook[]) {
-    setCart(updatedCart);
-    localStorage.setItem("cart", JSON.stringify(updatedCart));
-  }
+  setCart(updatedCart);
+  localStorage.setItem("cart", JSON.stringify(updatedCart));
+  window.dispatchEvent(new Event("cartUpdated"));
+}
 
   function removeBook(id: string) {
     const updatedCart = cart.filter((book) => book.id !== id);

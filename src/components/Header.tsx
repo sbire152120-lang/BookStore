@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { supabase } from "../utils/supabase";
 
 function UserIcon() {
@@ -58,13 +58,44 @@ function LogoutIcon() {
   );
 }
 
+function BookLogo() {
+  return (
+    <svg
+      className="h-10 w-10 shrink-0"
+      viewBox="0 0 48 48"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M24 13C17 6 9 7 4 9v27c7-2 14-1 20 5" />
+      <path d="M24 13c7-7 15-6 20-4v27c-7-2-14-1-20 5" />
+      <path d="M24 13v28" />
+      <path d="M9 15c4-1 8 0 11 3M9 22c4-1 8 0 11 3M39 15c-4-1-8 0-11 3M39 22c-4-1-8 0-11 3" />
+    </svg>
+  );
+}
+
 function Header() {
   const [user, setUser] = useState<any>(null);
   const [userName, setUserName] = useState("");
   const [isAdmin, setIsAdmin] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
 
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const isHomeActive = location.pathname === "/" && !location.hash;
+  const isCategoriesActive = location.hash === "#categories";
+  const isBooksActive = location.pathname.startsWith("/books");
+  const isContactActive = location.hash === "#footer";
+
+  const navClass = (active: boolean) =>
+    `border-b-2 pb-1 transition hover:text-[#E8D8C5] ${
+      active ? "border-[#F5EFE6]" : "border-transparent"
+    }`;
 
   useEffect(() => {
     const loadProfile = async (userId: string) => {
@@ -113,6 +144,39 @@ function Header() {
     return () => subscription.unsubscribe();
   }, []);
 
+  // Səbətdəki kitabların ümumi sayını hesablayır
+  useEffect(() => {
+    const updateCartCount = () => {
+      try {
+        const savedCart = JSON.parse(
+          localStorage.getItem("cart") || "[]"
+        );
+
+        const total = savedCart.reduce(
+          (sum: number, item: any) =>
+            sum + (Number(item.quantity) || 0),
+          0
+        );
+
+        setCartCount(total);
+      } catch {
+        setCartCount(0);
+      }
+    };
+
+    updateCartCount();
+
+    window.addEventListener("storage", updateCartCount);
+    window.addEventListener("cartUpdated", updateCartCount);
+    window.addEventListener("focus", updateCartCount);
+
+    return () => {
+      window.removeEventListener("storage", updateCartCount);
+      window.removeEventListener("cartUpdated", updateCartCount);
+      window.removeEventListener("focus", updateCartCount);
+    };
+  }, []);
+
   const handleLogout = async () => {
     const { error } = await supabase.auth.signOut();
 
@@ -129,39 +193,71 @@ function Header() {
     navigate("/login");
   };
 
+  const CartLink = ({ mobile = false }: { mobile?: boolean }) => (
+    <Link
+      to="/cart"
+      title="Səbət"
+      aria-label={`Səbət, ${cartCount} kitab`}
+      onClick={() => mobile && setMenuOpen(false)}
+      className={
+        mobile
+          ? "flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E8D8C5]"
+          : "relative flex h-10 items-center justify-center border-l border-[#F5EFE6]/60 pl-4 transition hover:text-[#E8D8C5]"
+      }
+    >
+      <span className="relative inline-flex items-center justify-center">
+  <span className="block h-6 w-6">
+    <CartIcon />
+  </span>
+
+  <span className="absolute -right-1 -top-1 z-10 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-[#F1DDBF] px-0 text-[8px] font-bold text-[#4B3028]">
+    {cartCount}
+  </span>
+</span>
+      {mobile && "Səbət"}
+    </Link>
+  );
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#4B3028] px-4 py-4 text-[#F5EFE6] sm:px-6 lg:px-8">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-        {/* Logo */}
+    <header className="sticky top-0 z-50 w-full bg-[#4B3028] text-[#F5EFE6] shadow-md">
+      <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8 lg:px-12 xl:px-16">
+
+        {/* LOGO */}
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
-          className="shrink-0 text-2xl font-bold tracking-tight"
+          className="flex shrink-0 items-center gap-2.5 text-[#F5EFE6] transition hover:opacity-85"
         >
-          BookStore
+          <BookLogo />
+          <span className="text-2xl font-bold tracking-tight sm:text-3xl">
+            BookStore
+          </span>
         </Link>
 
-        {/* Desktop navigation */}
-        <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
-          <Link to="/" className="transition hover:opacity-80">
+        {/* DESKTOP NAVIGATION */}
+        <nav className="hidden items-center justify-center gap-7 text-sm font-semibold lg:flex xl:gap-9">
+          <Link to="/" className={navClass(isHomeActive)}>
             Ana səhifə
           </Link>
-          <Link to="/#categories" className="transition hover:opacity-80">
+
+          <a href="/#categories" className={navClass(isCategoriesActive)}>
             Kateqoriyalar
-          </Link>
-          <Link to="/books" className="transition hover:opacity-80">
+          </a>
+
+          <Link to="/books" className={navClass(isBooksActive)}>
             Kitablar
           </Link>
-          <Link to="/#footer" className="transition hover:opacity-80">
+
+          <a href="/#footer" className={navClass(isContactActive)}>
             Əlaqə
-          </Link>
+          </a>
         </nav>
 
-        {/* Desktop actions (role-based) */}
-        <div className="hidden items-center gap-2.5 md:flex">
+        {/* DESKTOP ACTIONS */}
+        <div className="hidden shrink-0 items-center gap-3 lg:flex">
           {user ? (
             <>
-              <span className="mr-1 max-w-32 truncate text-sm text-[#F5EFE6]/85">
+              <span className="max-w-32 truncate text-sm text-[#F5EFE6]/90">
                 {userName || user.email}
               </span>
 
@@ -169,7 +265,7 @@ function Header() {
                 to="/profile"
                 title="Profil"
                 aria-label="Profil"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#F5EFE6]/20 bg-[#2b1c17] transition hover:bg-[#3a251f]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F5EFE6]/30 transition hover:bg-[#654438]"
               >
                 <UserIcon />
               </Link>
@@ -179,122 +275,144 @@ function Header() {
                   to="/admin"
                   title="Admin paneli"
                   aria-label="Admin paneli"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#F5EFE6]/20 bg-[#2b1c17] transition hover:bg-[#3a251f]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F5EFE6]/30 transition hover:bg-[#654438]"
                 >
                   <AdminIcon />
                 </Link>
               )}
 
-              <Link
-                to="/cart"
-                title="Səbət"
-                aria-label="Səbət"
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5EFE6] text-[#3b281e] transition hover:bg-[#e8dccb]"
-              >
-                <CartIcon />
-              </Link>
+              <CartLink />
 
               <button
                 type="button"
                 onClick={handleLogout}
                 title="Çıxış"
                 aria-label="Çıxış"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#F5EFE6]/20 bg-[#2b1c17] text-[#F5EFE6] transition hover:bg-red-900/60"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F5EFE6]/30 transition hover:bg-red-900/60"
               >
                 <LogoutIcon />
               </button>
             </>
           ) : (
             <>
-              <Link
-  to="/login"
-  className="flex items-center gap-2 rounded-xl bg-[#F5EFE6] px-4 py-2 text-sm font-semibold text-[#3b281e] transition hover:bg-[#e8dccb]"
->
-  <LoginIcon />
-  Login
-</Link>
+              <div className="flex items-center gap-3 border-l border-[#F5EFE6]/60 pl-4">
+                <Link
+                  to="/login"
+                  className="flex items-center gap-2 rounded-full bg-[#F5EFE6] px-5 py-2.5 text-sm font-semibold text-[#4B3028] transition hover:bg-[#E8D8C5]"
+                >
+                  <LoginIcon />
+                  Login
+                </Link>
 
-<Link
-  to="/register"
-  className="flex items-center gap-2 rounded-xl border border-[#F5EFE6]/25 bg-[#2b1c17] px-4 py-2 text-sm font-semibold text-[#F5EFE6] transition hover:bg-[#3a251f]"
->
-  <RegisterIcon />
-  Qeydiyyat
-</Link>
-              <Link
-                to="/cart"
-                title="Səbət"
-                aria-label="Səbət"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#F5EFE6]/25 bg-[#2b1c17] text-[#F5EFE6] transition hover:bg-[#3a251f]"
-              >
-                <CartIcon />
-              </Link>
+                <Link
+                  to="/register"
+                  className="flex items-center gap-2 rounded-full bg-[#F5EFE6] px-5 py-2.5 text-sm font-semibold text-[#4B3028] transition hover:bg-[#E8D8C5]"
+                >
+                  <RegisterIcon />
+                  Qeydiyyat
+                </Link>
+              </div>
+
+              <CartLink />
             </>
           )}
         </div>
 
-        {/* Mobile hamburger button (icon only) */}
-        <div className="relative md:hidden">
+        {/* MOBILE HAMBURGER */}
+        <div className="relative lg:hidden">
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-label="Menyu"
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2b1c17] text-[#F5EFE6] transition hover:bg-[#3a251f]"
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2b1c17] text-[#F5EFE6] transition hover:bg-[#654438]"
           >
             {menuOpen ? (
-              <span className="text-base leading-none">✕</span>
+              <span className="text-xl">✕</span>
             ) : (
-              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <svg
+                className="h-6 w-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
               </svg>
             )}
           </button>
 
           {menuOpen && (
-            <div className="absolute right-0 top-full z-50 mt-2 flex w-56 flex-col gap-1.5 rounded-2xl border border-[#e3d6c3] bg-[#F5EFE6] p-2.5 text-[#3b281e] shadow-xl">
+            <div className="absolute right-0 top-full z-50 mt-3 flex w-60 flex-col gap-1.5 rounded-2xl border border-[#E8D8C5] bg-[#F5EFE6] p-3 text-[#4B3028] shadow-xl">
+
+              {user && (
+                <div className="truncate border-b border-[#E8D8C5] px-3 py-2 text-xs font-bold">
+                  {userName || user.email}
+                </div>
+              )}
+
+              <Link
+                to="/"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E8D8C5]"
+              >
+                Ana səhifə
+              </Link>
+
+              <a
+                href="/#categories"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E8D8C5]"
+              >
+                Kateqoriyalar
+              </a>
+
+              <Link
+                to="/books"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E8D8C5]"
+              >
+                Kitablar
+              </Link>
+
+              <a
+                href="/#footer"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E8D8C5]"
+              >
+                Əlaqə
+              </a>
+
+              <div className="my-1 border-t border-[#E8D8C5]" />
+
               {user ? (
                 <>
-                  <span className="truncate border-b border-[#e3d6c3] px-3 py-2 text-xs font-bold text-[#3b281e]/80">
-                    {userName || user.email}
-                  </span>
-
-                  <Link
-                    to="/cart"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold transition hover:bg-[#e8dccb]"
-                  >
-                    <CartIcon />
-                    <span>Səbət</span>
-                  </Link>
-
                   <Link
                     to="/profile"
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold transition hover:bg-[#e8dccb]"
+                    className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E8D8C5]"
                   >
-                    <UserIcon />
-                    <span>Profil</span>
+                    <UserIcon /> Profil
                   </Link>
 
                   {isAdmin && (
                     <Link
                       to="/admin"
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold transition hover:bg-[#e8dccb]"
+                      className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E8D8C5]"
                     >
-                      <AdminIcon />
-                      <span>Admin paneli</span>
+                      <AdminIcon /> Admin paneli
                     </Link>
                   )}
+
+                  <CartLink mobile />
 
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="mt-1 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-red-700 transition hover:bg-red-50"
+                    className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-red-700 hover:bg-red-50"
                   >
-                    <LogoutIcon />
-                    <span>Çıxış</span>
+                    <LogoutIcon /> Çıxış
                   </button>
                 </>
               ) : (
@@ -302,51 +420,26 @@ function Header() {
                   <Link
                     to="/login"
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold transition hover:bg-[#e8dccb]"
+                    className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E8D8C5]"
                   >
-                    <LoginIcon />
-                    <span>Login</span>
+                    <LoginIcon /> Login
                   </Link>
 
                   <Link
                     to="/register"
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold transition hover:bg-[#e8dccb]"
+                    className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E8D8C5]"
                   >
-                    <RegisterIcon />
-                    <span>Qeydiyyat</span>
+                    <RegisterIcon /> Qeydiyyat
                   </Link>
 
-                  <Link
-                    to="/cart"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2.5 rounded-xl bg-[#3b281e] px-3 py-2.5 text-sm font-semibold text-[#F5EFE6] transition hover:bg-[#573c2d]"
-                  >
-                    <CartIcon />
-                    <span>Səbət</span>
-                  </Link>
+                  <CartLink mobile />
                 </>
               )}
             </div>
           )}
         </div>
       </div>
-
-      {/* Mobile navigation */}
-      <nav className="mt-3.5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-[#F5EFE6]/15 pt-3 text-sm md:hidden">
-        <Link to="/" className="hover:opacity-80">
-          Ana səhifə
-        </Link>
-        <Link to="/#categories" className="hover:opacity-80">
-          Kateqoriyalar
-        </Link>
-        <Link to="/books" className="hover:opacity-80">
-          Kitablar
-        </Link>
-        <Link to="/#footer" className="hover:opacity-80">
-          Əlaqə
-        </Link>
-      </nav>
     </header>
   );
 }
