@@ -61,47 +61,16 @@ function Login() {
     }
   }
 
-  // Şifrə bərpa linkinin göndərilməsi
-  async function handleForgotPassword() {
-    const userEmail = email.trim().toLowerCase();
-
-    if (!userEmail) {
-      alert("Zəhmət olmasa əvvəlcə email ünvanınızı daxil edin.");
-      return;
-    }
-
-    try {
-      const { error } =
-        await supabase.auth.resetPasswordForEmail(
-          userEmail,
-          {
-            redirectTo: `${window.location.origin}/reset-password`,
-          }
-        );
-
-      if (error) {
-        alert("Email göndərilərkən xəta baş verdi: " + error.message);
-        return;
-      }
-
-      alert(
-        "Şifrə bərpa linki email ünvanınıza göndərildi. Emailinizi yoxlayın."
-      );
-    } catch {
-      alert("Xəta baş verdi. Yenidən cəhd edin.");
-    }
-  }
-
   return (
     <div
-  className="relative flex min-h-screen flex-col bg-cover bg-center px-4 py-6 sm:px-6 sm:py-8"
-  style={{
-    backgroundImage:
-      window.innerWidth < 768
-        ? "url('https://i.pinimg.com/736x/ac/17/83/ac17839bfbd5f5cabbef78d4d4e399aa.jpg')"
-        : "url('https://i.pinimg.com/736x/a1/f4/c7/a1f4c7aa744905e3f5a58d19a687ffb8.jpg')",
-  }}
->
+      className="relative flex min-h-screen flex-col bg-cover bg-center px-4 py-6 sm:px-6 sm:py-8"
+      style={{
+        backgroundImage:
+          window.innerWidth < 768
+            ? "url('https://i.pinimg.com/736x/ac/17/83/ac17839bfbd5f5cabbef78d4d4e399aa.jpg')"
+            : "url('https://i.pinimg.com/736x/a1/f4/c7/a1f4c7aa744905e3f5a58d19a687ffb8.jpg')",
+      }}
+    >
       {/* Arxa fon örtüyü */}
       <div className="absolute inset-0 bg-[#EAD9C4]/25" />
 
@@ -199,17 +168,6 @@ function Login() {
                     {showPassword ? "Gizlət" : "Göstər"}
                   </button>
 
-                </div>
-
-                {/* Şifrəni unutmusunuz */}
-                <div className="mt-3 text-right">
-                  <button
-                    type="button"
-                    onClick={handleForgotPassword}
-                    className="font-serif text-sm font-semibold text-[#98765B] transition hover:text-[#4B3028] hover:underline"
-                  >
-                    Şifrəni unutmusunuz?
-                  </button>
                 </div>
               </div>
 
