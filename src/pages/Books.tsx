@@ -82,7 +82,7 @@ function Books() {
 
       {/* Başlıq bölməsi */}
       <section className="relative overflow-hidden bg-[#F0E5D5] px-4 py-12 text-center sm:px-6 sm:py-16 lg:py-20">
-        <div className="relative mx-auto max-w-3xl">
+        <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
           <span className="inline-block rounded-full border border-[#DCC6A8] bg-[#FDF8EF] px-5 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#98765B] sm:text-sm">
             BookStore kolleksiyası
           </span>
