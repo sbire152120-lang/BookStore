@@ -141,7 +141,7 @@ const [sortOpen, setSortOpen] = useState(false);
     </button>
 
     {categoryOpen && (
-      <div className="absolute right-0 top-14 z-30 w-52 rounded-2xl border border-[#E8D8C5] bg-white p-2 shadow-xl">
+      <div className="absolute left-0 top-14 z-30 w-52 rounded-2xl border border-[#E8D8C5] bg-white p-2 shadow-xl md:left-auto md:right-0">
         {[
           "Bütün kateqoriyalar",
           "Roman",
@@ -195,7 +195,7 @@ const [sortOpen, setSortOpen] = useState(false);
     </button>
 
     {sortOpen && (
-      <div className="absolute right-0 top-14 z-30 w-56 rounded-2xl border border-[#E8D8C5] bg-white p-2 shadow-xl">
+     <div className="absolute left-0 top-14 z-30 w-56 rounded-2xl border border-[#E8D8C5] bg-white p-2 shadow-xl md:left-auto md:right-0">
         {[
           { label: "Standart sıralama", value: "" },
           { label: "Qiymət: aşağıdan yuxarı", value: "low" },
